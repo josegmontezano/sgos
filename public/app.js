@@ -1,6 +1,6 @@
 import {createAuthClient} from '@neon/auth';
-import {NEON_AUTH_URL,NEON_DATA_URL} from './config.js';
-const authClient=createAuthClient(NEON_AUTH_URL);
+import {NEON_DATA_URL} from './config.js';
+const authClient=createAuthClient(window.location.origin+'/api/auth');
 const $=id=>document.getElementById(id), root=$('app');
 const catalog={'Dados e Informações':['CNES','Produção','PEC — Treinamento','PEC — Inconsistência'],'TI':['Rede de internet — Queda','Rede de internet — Instabilidade','Rede de internet — Lentidão','Infraestrutura de rede','Problemas nos computadores'],'Manutenção':['Obras','Reformas','Manutenção','Remoção de itens avariados']};
 const sectors=Object.keys(catalog), states=['Aberta','Em análise','Agendada','Em execução','Aguardando retorno','Aguardando material','Concluída','Cancelada'], priorities=['Baixa','Normal','Alta','Urgente'], routines=['','Visita única','Diária','Semanal','Quinzenal','Mensal','Conforme necessidade'];
@@ -17,9 +17,14 @@ const notice=()=>message?'<div class="message '+(good?'ok':'')+'" role="status">
 function notify(m,ok=false){message=m;good=ok;if($('notice'))$('notice').innerHTML=notice()}
 async function restoreSession(){const r=await authClient.getSession();if(r.error)throw Error(r.error.message||'Não foi possível verificar a sessão.');session=r.data?.user?r.data:null;return session}
 async function request(path,{method='GET',body,prefer}={}){
- const {data,error}=await authClient.token();
- if(error||!data?.token)throw Error(error?.message||'Sessão expirada. Entre novamente.');
- const headers={Authorization:'Bearer '+data.token,'Content-Type':'application/json'};
+ const jwtResponse=await fetch('/api/auth/token',{method:'GET',credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
+ const jwtData=await jwtResponse.json().catch(()=>null);
+ const jwt=jwtData?.token||jwtData?.data?.token;
+ if(!jwtResponse.ok||typeof jwt!=='string'||jwt.split('.').length!==3){
+   if(jwtResponse.status===401||jwtResponse.status===403)throw Error('A sessão não foi reconhecida. Saia e entre novamente.');
+   throw Error('Não foi possível obter o token de acesso (HTTP '+jwtResponse.status+').');
+ }
+ const headers={Authorization:'Bearer '+jwt,'Content-Type':'application/json'};
  if(prefer)headers.Prefer=prefer;
  const r=await fetch(NEON_DATA_URL+path.replace(/^\/rest\/v1/,''),{method,headers,...(body!==undefined?{body:JSON.stringify(body)}:{})});
  const raw=await r.text();let result;try{result=raw?JSON.parse(raw):null}catch{result=raw}
@@ -52,12 +57,12 @@ function login(signup=false){
    const r=signup?await authClient.signUp.email({email:f.email,password:f.password,name:f.name}):await authClient.signIn.email({email:f.email,password:f.password});
    if(r.error)throw Error(r.error.message||'Não foi possível autenticar.');
    await restoreSession();
-   if(session)await initialize();else{message='Cadastro solicitado. Entre com suas credenciais e aguarde aprovação.';good=true;login()}
+   if(session)await initialize();else{message=signup?'Cadastro solicitado. Entre com suas credenciais e aguarde aprovação.':'Não foi possível confirmar a sessão após o login. Tente novamente.';good=signup;login()}
   }catch(x){notify(x.message);b.disabled=false}
  };
 }
 async function logout(){try{const r=await authClient.signOut();if(r.error)throw Error(r.error.message)}catch(x){notify(x.message);return}session=null;profile=null;orders=[];message='';login()}
-function shell(html){const pages=['home','new','mine',...(staff()?['sector','agenda']:[]),...(admin()?['team']:[])];root.innerHTML='<aside><h2>SGOS</h2><p>Central de ordens de serviço</p><nav>'+pages.map(p=>'<button data-page="'+p+'" class="'+(page===p?'active':'')+'">'+titles[p]+'</button>').join('')+'</nav><footer>Gestão operacional • v1.0</footer></aside><main><header><div><div class="muted">CENTRAL DE SERVIÇOS</div><h1>'+(selected?'Detalhes da ordem':titles[page])+'</h1></div><div class="tools"><span class="muted">'+e(profile.name)+' · '+(admin()?'Administrador':staff()?e(profile.sector):'Solicitante')+'</span><button id="logout" class="secondary">Sair</button></div></header><div id="notice">'+notice()+'</div>'+html+'</main>';root.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page));$('logout').onclick=logout}
+function shell(html){const pages=['home','new','mine',...(staff()?['sector','agenda']:[]),...(admin()?['team']:[])];root.innerHTML='<aside><h2>SGOS</h2><p>Central de ordens de serviço</p><nav>'+pages.map(p=>'<button data-page="'+p+'" class="'+(page===p?'active':'')+'">'+titles[p]+'</button>').join('')+'</nav><footer>Gestão operacional • v1.1.1</footer></aside><main><header><div><div class="muted">CENTRAL DE SERVIÇOS</div><h1>'+(selected?'Detalhes da ordem':titles[page])+'</h1></div><div class="tools"><span class="muted">'+e(profile.name)+' · '+(admin()?'Administrador':staff()?e(profile.sector):'Solicitante')+'</span><button id="logout" class="secondary">Sair</button></div></header><div id="notice">'+notice()+'</div>'+html+'</main>';root.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page));$('logout').onclick=logout}
 async function navigate(p){page=p;selected=null;message='';filter={search:'',sector:'',status:'',month:''};try{if(['home','mine','sector','agenda'].includes(p))await load();await render()}catch(x){notify(x.message)}}
 function listHTML(items){return items.length?items.map(o=>'<article class="order"><div><span class="muted">'+protocol(o)+' · '+fmt(o.created_at)+'</span><h3>'+e(o.title)+'</h3><div>'+e(o.unit)+' · '+e(o.category)+'</div><span class="tag">'+e(o.sector)+'</span><span class="tag">'+e(o.status)+'</span><span class="tag '+(o.priority==='Urgente'?'urgent':'')+'">'+e(o.priority)+'</span>'+(late(o)?'<span class="late"> Atrasada</span>':'')+(o.next_visit?'<p class="muted">Acompanhamento: '+fmt(o.next_visit)+' · '+e(o.routine)+'</p>':'')+'</div><button class="secondary" data-order="'+e(o.id)+'">Abrir</button></article>').join(''):'<p>Nenhuma ordem encontrada.</p>'}
 const moreHTML=()=>more?'<button id="more" class="secondary">Carregar mais ordens</button>':'';

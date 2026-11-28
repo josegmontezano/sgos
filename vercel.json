@@ -25,5 +25,11 @@
     }
   ],
   "buildCommand": "npm run build",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "rewrites": [
+    {
+      "source": "/api/auth/:route*",
+      "destination": "/api/auth-proxy?route=:route*"
+    }
+  ]
 }

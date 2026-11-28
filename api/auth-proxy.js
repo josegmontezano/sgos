@@ -1,0 +1,47 @@
+const BASE='https://ep-lucky-lake-b6fhroyi.neonauth.c-2.sa-east-1.aws.neon.tech/sgos/auth';
+const allowedOrigins=new Set(['https://sgos-eta.vercel.app','https://sgos-josegmontezano.vercel.app']);
+const routes=new Map([
+ ['get-session','GET'],['token','GET'],['sign-in/email','POST'],['sign-up/email','POST'],
+ ['sign-out','POST'],['email-otp/request-password-reset','POST'],['email-otp/reset-password','POST'],
+ ['email-otp/send-verification-otp','POST'],['email-otp/verify-email','POST'],
+ ['request-password-reset','POST'],['reset-password','POST']
+]);
+function cookieForApp(cookie){
+ // Preserve the upstream signed cookie value and security flags; make it first-party.
+ let value=cookie.replace(/;\s*Domain=[^;]*/ig,'').replace(/;\s*Path=[^;]*/ig,'').replace(/;\s*SameSite=[^;]*/ig,'').replace(/;\s*Partitioned\b/ig,'');
+ if(!/;\s*Secure\b/i.test(value))value+='; Secure';
+ return value+'; Path=/; SameSite=Lax';
+}
+export default async function handler(req,res){
+ res.setHeader('Cache-Control','private, no-store, max-age=0');
+ res.setHeader('Pragma','no-cache');
+ res.setHeader('X-Content-Type-Options','nosniff');
+ const route=Array.isArray(req.query?.route)?req.query.route.join('/'):req.query?.route;
+ const method=String(req.method||'GET').toUpperCase();
+ if(typeof route!=='string'||routes.get(route)!==method)return res.status(404).json({message:'Rota de autenticação não disponível.'});
+ const host=String(req.headers.host||'').toLowerCase();
+ const origin='https://'+host;
+ if(!allowedOrigins.has(origin))return res.status(403).json({message:'Abra o endereço oficial do SGOS.'});
+ if(req.headers.origin&&req.headers.origin!==origin)return res.status(403).json({message:'Origem não autorizada.'});
+ if(req.headers['sec-fetch-site']==='cross-site')return res.status(403).json({message:'Origem não autorizada.'});
+ if(method==='POST'&&req.headers.origin!==origin)return res.status(403).json({message:'Origem não autorizada.'});
+ const headers={Accept:'application/json',Origin:origin,Referer:origin+'/'};
+ if(req.headers.cookie)headers.Cookie=req.headers.cookie;
+ if(req.headers['user-agent'])headers['User-Agent']=req.headers['user-agent'];
+ if(method==='POST')headers['Content-Type']='application/json';
+ try{
+  const upstream=await fetch(BASE+'/'+route,{
+   method,headers,redirect:'manual',cache:'no-store',
+   ...(method==='POST'?{body:typeof req.body==='string'?req.body:JSON.stringify(req.body??{})}:{})
+  });
+  if(upstream.status>=300&&upstream.status<400)return res.status(502).json({message:'Resposta de autenticação inesperada.'});
+  const cookies=upstream.headers.getSetCookie();
+  if(cookies.length)res.setHeader('Set-Cookie',cookies.map(cookieForApp));
+  const type=upstream.headers.get('content-type');
+  if(type)res.setHeader('Content-Type',type);
+  const content=await upstream.text();
+  return res.status(upstream.status).send(content);
+ }catch{
+  return res.status(502).json({message:'Serviço de autenticação indisponível. Tente novamente.'});
+ }
+}
