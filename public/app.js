@@ -32,9 +32,20 @@ async function load(append=false){
  const data=await request('/rest/v1/orders?select=*&order=created_at.desc,id.desc&limit=100&offset='+offset+(page==='mine'?'&requester=eq.'+encodeURIComponent(profile.id):''));
  orders=append?[...orders,...data]:data;offset+=data.length;more=data.length===100;
 }
+function resetPassword(email='',sent=false){
+ root.innerHTML='<section class="panel login"><h1>SGOS</h1><h2>Definir ou recuperar senha</h2><p>Confirme o acesso ao seu e-mail por código de segurança.</p><div id="notice">'+notice()+'</div><form id="resetForm" class="fields"><label class="wide">E-mail<input name="email" type="email" required autocomplete="email" value="'+e(email)+'" '+(sent?'readonly':'')+'></label>'+(sent?'<label class="wide">Código recebido<input name="otp" required inputmode="numeric" autocomplete="one-time-code"></label><label class="wide">Nova senha<input name="password" type="password" minlength="12" required autocomplete="new-password"></label>':'')+'<div class="wide"><button>'+(sent?'Definir senha':'Enviar código')+'</button></div></form><p><button id="backLogin" class="secondary">Voltar ao login</button>'+(sent?' <button id="resendCode" class="secondary">Solicitar outro código</button>':'')+'</p></section>';
+ $('backLogin').onclick=()=>{message='';login()};
+ if(sent)$('resendCode').onclick=()=>{message='';resetPassword(email,false)};
+ $('resetForm').onsubmit=async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;const f=Object.fromEntries(new FormData(ev.target));try{
+ const r=sent?await authClient.emailOtp.resetPassword({email:f.email,otp:f.otp,password:f.password}):await authClient.emailOtp.requestPasswordReset({email:f.email});
+ if(r.error)throw Error(r.error.message||'Não foi possível concluir.');
+ if(sent){message='Senha definida. Entre com suas novas credenciais.';good=true;login()}else{message='Se o endereço estiver cadastrado, você receberá um código por e-mail.';good=true;resetPassword(f.email,true)}
+ }catch(x){notify(x.message||'Não foi possível concluir.');b.disabled=false}};
+}
 function login(signup=false){
  root.innerHTML='<section class="panel login"><h1>SGOS</h1><h2>Sistema de Gestão de Ordens de Serviço</h2><p>Acesso individual à central de atendimento.</p><div id="notice">'+notice()+'</div><form id="auth" class="fields">'+(signup?'<label class="wide">Nome completo<input name="name" required maxlength="200" autocomplete="name"></label>':'')+'<label class="wide">E-mail<input name="email" type="email" required autocomplete="email"></label><label class="wide">Senha<input type="password" name="password" minlength="8" required autocomplete="'+(signup?'new-password':'current-password')+'"></label><div class="wide"><button>'+(signup?'Solicitar cadastro':'Entrar')+'</button></div></form><p><button id="switch" class="secondary">'+(signup?'Já tenho cadastro':'Solicitar acesso')+'</button></p><p class="muted">O administrador aprova os cadastros e define as permissões. Não registre dados de pacientes.</p></section>';
  $('switch').onclick=()=>{message='';login(!signup)};
+ if(!signup){const reset=document.createElement('button');reset.type='button';reset.className='secondary';reset.textContent='Definir / recuperar senha';reset.onclick=()=>{const email=$('auth').elements.email.value;message='';resetPassword(email)};$('switch').parentElement.append(' ',reset)}
  $('auth').onsubmit=async ev=>{
   ev.preventDefault();const b=ev.submitter;b.disabled=true;const f=Object.fromEntries(new FormData(ev.target));
   try{
