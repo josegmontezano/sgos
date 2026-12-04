@@ -39,3 +39,6 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 
 /* Perfis operacionais */
 .master-account{display:flex;align-items:center;gap:14px;background:#f0f5fc;border:1px solid #d7e2f1;border-radius:9px;padding:15px;margin:15px 0}.master-account p{margin:4px 0 8px;font-size:12px}.master-account .stat-icon{flex-shrink:0}.access-profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 24px}.access-profiles>div{border:1px solid var(--line);background:#f8fafd;padding:14px;border-radius:8px}.access-profiles b{color:var(--navy)}.access-profiles p{font-size:12px;margin:6px 0 0}.user-permission-header{display:flex;justify-content:space-between;align-items:center;gap:10px}.unit-field[hidden]{display:none!important}@media(max-width:800px){.access-profiles{grid-template-columns:1fr}}
+
+/* Gestão de cadastros */
+.user-permission[hidden], [data-unit-row][hidden], #noRegistrations[hidden]{display:none!important}.unit-field select{width:100%;max-width:100%}.slot-info{display:block;margin-top:4px}.user-permission-header{overflow-wrap:anywhere}.user-permission .wide{min-width:0}
