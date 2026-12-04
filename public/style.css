@@ -45,3 +45,6 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 
 /* Solicitação de cadastro pública */
 .registration-unit[hidden]{display:none!important}.registration-hint{margin:0;font-size:12px}.registration-entry{margin-top:20px;border:1px solid #d5e2f0;border-radius:10px;padding:14px;background:#f2f7fc}.registration-entry>b{color:var(--navy);font-size:14px}.registration-entry p{margin:4px 0 12px;font-size:12px}.registration-entry button{width:100%;justify-content:center;color:var(--navy)}.auth-content .login select{width:100%;max-width:100%;text-overflow:ellipsis}.auth-content .login .fields .registration-unit span{font-weight:400}.requested-summary{padding:7px 0;font-size:12px;color:var(--navy);line-height:1.5}.requested-summary b{font-size:12px}.auth-content .login #resetActions{margin:12px 0}
+
+/* Cadastros por equipe */
+[data-member][hidden],#teamEmpty[hidden]{display:none!important}
