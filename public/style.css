@@ -48,3 +48,6 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 
 /* Cadastros por equipe */
 [data-member][hidden],#teamEmpty[hidden]{display:none!important}
+
+/* Identidade CTIS – Saúde Meriti */
+.app-shell .sidebar-monogram{font-size:13px;letter-spacing:.02em}.app-shell .sidebar-name{min-width:0;flex:1}.app-shell .sidebar-name h2{font-size:25px;line-height:1.12}.sidebar-subbrand{display:block;font-size:13px;font-weight:650;letter-spacing:0;margin:4px 0}.app-shell .sidebar-name p{font-size:11px;line-height:1.4;overflow-wrap:anywhere}.auth-brand .brand-full-name{font-size:18px;font-weight:650;line-height:1.4;color:white;margin-top:8px}.auth-content .login h1{font-size:clamp(23px,3vw,30px);letter-spacing:-.02em;line-height:1.2}.municipal-footer>div{min-width:0}.municipal-footer span{line-height:1.5}.print-heading-text small{line-height:1.4}.app-shell .page-footer{gap:10px 20px}@media(max-width:800px){.auth-content .login h1{font-size:25px}}
