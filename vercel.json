@@ -31,5 +31,16 @@
       "source": "/api/auth/:route*",
       "destination": "/api/auth-proxy?route=:route*"
     }
-  ]
+  ],
+  "crons": [
+    {
+      "path": "/api/send-completion",
+      "schedule": "0 11 * * *"
+    }
+  ],
+  "functions": {
+    "api/send-completion.js": {
+      "maxDuration": 60
+    }
+  }
 }
