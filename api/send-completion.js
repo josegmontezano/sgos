@@ -1,9 +1,9 @@
 import postgres from 'postgres';
 import {timingSafeEqual} from 'node:crypto';
-const originList=new Set(['https://sgos-eta.vercel.app','https://sgos-josegmontezano.vercel.app']);
+const originList=new Set(['https://sigst.vercel.app','https://sgos-eta.vercel.app','https://sgos-josegmontezano.vercel.app']);
 const authBase='https://ep-lucky-lake-b6fhroyi.neonauth.c-2.sa-east-1.aws.neon.tech/sgos/auth';
 const dataBase='https://ep-lucky-lake-b6fhroyi.apirest.c-2.sa-east-1.aws.neon.tech/sgos/rest/v1';
-const officialUrl='https://sgos-josegmontezano.vercel.app';
+const officialUrl='https://sigst.vercel.app';
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 function sameSecret(a,b){const x=Buffer.from(a||''),y=Buffer.from(b||'');return y.length>0&&x.length===y.length&&timingSafeEqual(x,y)}
 async function authorized(req,orderId){
