@@ -1,3 +1,13 @@
+import postgres from 'postgres';
+async function recordAuth(route,status,content){
+ if(route!=='sign-in/email'&&route!=='sign-out')return;
+ if(!process.env.CTIS_MAIL_DATABASE_URL)return;
+ let uid=null;try{if(status>=200&&status<300&&route==='sign-in/email'){const parsed=JSON.parse(content);const id=parsed?.user?.id||parsed?.data?.user?.id;if(typeof id==='string'&&/^[a-f0-9-]{36}$/i.test(id))uid=id}}catch{}
+ const action=status>=500?'Falha no serviço de autenticação':route==='sign-out'?(status>=200&&status<300?'Logout':null):status>=200&&status<300?'Login aceito':'Login recusado';
+ if(!action)return;
+ const sql=postgres(process.env.CTIS_MAIL_DATABASE_URL,{max:1,connect_timeout:2,idle_timeout:2,prepare:false,ssl:'require',connection:{statement_timeout:1500}});
+ try{await sql`select private.record_auth_event(${action}::text,${status}::integer,${uid}::text)`}catch{console.warn('SIGST: registro de auditoria de autenticação indisponível')}finally{await sql.end({timeout:1}).catch(()=>{})}
+}
 const BASE='https://ep-lucky-lake-b6fhroyi.neonauth.c-2.sa-east-1.aws.neon.tech/sgos/auth';
 const allowedOrigins=new Set(['https://sigst.vercel.app','https://sgos-eta.vercel.app','https://sgos-josegmontezano.vercel.app']);
 const routes=new Map([
@@ -40,8 +50,10 @@ export default async function handler(req,res){
   const type=upstream.headers.get('content-type');
   if(type)res.setHeader('Content-Type',type);
   const content=await upstream.text();
+  await recordAuth(route,upstream.status,content).catch(()=>{});
   return res.status(upstream.status).send(content);
  }catch{
+  await recordAuth(route,502,'').catch(()=>{});
   return res.status(502).json({message:'Serviço de autenticação indisponível. Tente novamente.'});
  }
 }
