@@ -1,8 +1,14 @@
-# CTIS – Saúde Meriti
+# SIGST – Saúde Meriti
 
-**Nome oficial:** Central de Tecnologia e Informação em Saúde
+**Nome oficial:** Sistema Integrado de Gestão de Serviços Tecnológicos
 
-**Slogan:** Tecnologia, informação e conectividade a serviço da saúde.
+**Sigla:** SIGST
+
+**Slogan principal:** Conectando unidades, otimizando serviços com agilidade e eficiência.
+
+**Mensagem institucional complementar:** Tecnologia, informação e soluções a serviço da saúde.
+
+**Finalidade:** Gestão integrada de ordens de serviço e suporte tecnológico.
 
 **Vinculação:** Secretaria Municipal de Saúde de São João de Meriti.
 
