@@ -69,3 +69,5 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 
 /* Solicitações de cadastro de acesso */
 #normalLocation[hidden],#normalTitle[hidden],#normalDescription[hidden]{display:none!important}.access-request-fields{border:1px solid #cfdbea;background:#f8fafc;border-radius:12px;padding:18px}.access-request-fields h3{margin:0 0 8px;color:#20448b}.access-request-fields .fields{margin-top:14px;margin-bottom:12px}.access-request-fields textarea{min-height:100px}.access-request-fields p{line-height:1.5}#accessFields:empty{display:none}
+
+.equipment-label{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid #cfdbea;border-radius:8px;width:max-content;max-width:100%;padding:14px;margin:12px 0}.equipment-label img{max-width:100%;height:auto}.knowledge-article[hidden]{display:none!important}.sla-rule,.catalog-edit{margin:12px 0}.page-footer button{font-size:12px}
