@@ -66,3 +66,6 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 
 /* Encaminhamento técnico intersetorial */
 .handoff-record{padding:16px;margin:12px 0;border:1px solid #cfdbea;border-left:4px solid #265aa3;border-radius:10px;background:#f7faff}.handoff-record h3{font-size:14px;margin:16px 0 6px;color:#20448b}.handoff-record .notice-message{margin:0 0 10px}.handoff-record .details{margin-top:12px}.handoff-form-details{border:1px solid #cfdbea;border-radius:10px;padding:14px;background:#f8fafc}.handoff-form-details summary{cursor:pointer;font-weight:700;color:#20448b;padding:4px 0}.handoff-form-details[open] summary{margin-bottom:18px}.handoff-form-details textarea{min-height:90px}.handoff-form-details .fields{margin-bottom:0}@media print{.handoff-record{break-inside:avoid;background:#fff}}
+
+/* Solicitações de cadastro de acesso */
+#normalLocation[hidden],#normalTitle[hidden],#normalDescription[hidden]{display:none!important}.access-request-fields{border:1px solid #cfdbea;background:#f8fafc;border-radius:12px;padding:18px}.access-request-fields h3{margin:0 0 8px;color:#20448b}.access-request-fields .fields{margin-top:14px;margin-bottom:12px}.access-request-fields textarea{min-height:100px}.access-request-fields p{line-height:1.5}#accessFields:empty{display:none}
