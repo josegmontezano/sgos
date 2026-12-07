@@ -60,3 +60,6 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 
 /* Identidade SIGST */
 .app-shell .sidebar-monogram{font-size:11px;letter-spacing:0}.auth-brand .brand-purpose{font-size:13px;line-height:1.5}.app-shell .sidebar-name p{font-size:11px;line-height:1.4}
+
+/* Separação visual entre apresentação e ambiente real */
+.demo-mode-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-left:4px solid #d4a421;margin-bottom:16px}.demo-mode-bar p{margin:4px 0 0}.demo-mode-bar b{font-size:14px}.demo-mode-bar button{white-space:normal;flex-shrink:0}@media(max-width:600px){.demo-mode-bar{align-items:stretch;flex-direction:column}.demo-mode-bar button{width:100%}}
