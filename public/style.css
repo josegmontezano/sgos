@@ -71,3 +71,17 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 #normalLocation[hidden],#normalTitle[hidden],#normalDescription[hidden]{display:none!important}.access-request-fields{border:1px solid #cfdbea;background:#f8fafc;border-radius:12px;padding:18px}.access-request-fields h3{margin:0 0 8px;color:#20448b}.access-request-fields .fields{margin-top:14px;margin-bottom:12px}.access-request-fields textarea{min-height:100px}.access-request-fields p{line-height:1.5}#accessFields:empty{display:none}
 
 .equipment-label{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid #cfdbea;border-radius:8px;width:max-content;max-width:100%;padding:14px;margin:12px 0}.equipment-label img{max-width:100%;height:auto}.knowledge-article[hidden]{display:none!important}.sla-rule,.catalog-edit{margin:12px 0}.page-footer button{font-size:12px}
+
+/* Navegação organizada por perfil de acesso */
+.app-shell .nav-profile{margin:0 3px 16px;padding:10px 12px;border:1px solid #ffffff30;border-radius:9px;background:#ffffff0d}
+.app-shell .nav-profile b{display:block;color:#fff;font-size:13px;line-height:1.35}
+.app-shell .nav-profile small{display:block;color:#c2d3ed;font-size:11px;line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+.app-shell nav.nav-groups{display:flex;flex-direction:column;gap:14px;overflow:visible}
+.app-shell .nav-group{display:grid;gap:3px;min-width:0}
+.app-shell .nav-group+.nav-group{border-top:1px solid #ffffff22;padding-top:12px}
+.app-shell .nav-group-title{font-size:10px;line-height:1.4;letter-spacing:.09em;font-weight:750;color:#b9cdef;text-transform:uppercase;margin:0 0 4px;padding:0 11px}
+.app-shell .nav-group button{width:100%;text-align:left;white-space:normal}
+.app-shell.nav-collapsed .nav-profile,.app-shell.nav-collapsed .nav-group-title{display:none}
+.app-shell.nav-collapsed nav.nav-groups{gap:10px}
+.app-shell.nav-collapsed .nav-group+.nav-group{padding-top:8px}
+@media(max-width:800px){.app-shell.nav-collapsed .nav-profile{display:block}.app-shell.nav-collapsed .nav-group-title{display:block}.app-shell.nav-collapsed nav.nav-groups button{justify-content:flex-start}.app-shell.nav-collapsed nav.nav-groups button span{display:inline}}
