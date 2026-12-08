@@ -14,5 +14,22 @@ const slaHtml='<section class="panel"><h2>Prazos de atendimento (SLA)</h2><p>Min
 document.querySelectorAll('.sla-rule').forEach(form=>form.onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(form)),b=ev.submitter;b.disabled=true;try{await ops.rpc('save_sla_rule',{p_priority:form.dataset.priority,p_response:Number(d.response),p_resolution:Number(d.resolution),p_weekdays:Number(d.weekdays)});await settings(mode)}catch(err){notify(err.message);b.disabled=false}});
 document.querySelectorAll('.catalog-edit').forEach(form=>form.onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(form)),b=ev.submitter;b.disabled=true;try{await ops.rpc('save_catalog_service',{p_name:d.name,p_sector:d.sector,p_code:d.code.toUpperCase(),p_system:d.system,p_enabled:d.enabled==='true'});await ops.refreshCatalog();await settings(mode)}catch(err){notify(err.message);b.disabled=false}});
 }
-return {executive,settings};
+
+let ratingMonth=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit'}).format(new Date());
+async function ratings(){
+ const rows=await ops.rpc('service_rating_report',{p_month:ratingMonth+'-01'});
+ if(!Array.isArray(rows))throw Error('Não foi possível obter as avaliações.');
+ const metrics=['general','quality','speed','courtesy'], labels=['Satisfação geral','Qualidade','Agilidade','Cordialidade'];
+ const mean=(rs,k)=>rs.length?(rs.reduce((n,r)=>n+Number(r[k]),0)/rs.length).toFixed(2).replace('.',','):'—';
+ const cards=[['Avaliações recebidas',rows.length],...metrics.map((k,i)=>[labels[i]+' (1–5)',mean(rows,k)]),['Satisfeitos ou muito satisfeitos',rows.length?(100*rows.filter(r=>Number(r.general)>=4).length/rows.length).toFixed(1).replace('.',',')+'%':'—'],['Insatisfeitos (1–2)',rows.filter(r=>Number(r.general)<=2).length]];
+ const group=(k)=>{const map=new Map();for(const r of rows){const name=r[k]||'Não definido';if(!map.has(name))map.set(name,[]);map.get(name).push(r)}return [...map].sort((a,b)=>a[0].localeCompare(b[0],'pt-BR')).map(([name,rs])=>[name,rs.length,...metrics.map(k=>mean(rs,k))])};
+ const headers=['Grupo','Avaliações',...labels], detailHeaders=['Protocolo','Ciclo','Data','Setor','Unidade','Responsável',...labels];
+ const detailRows=rows.map(r=>[r.protocol,Number(r.cycle)+1,new Date(r.rated_at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}),r.sector,r.unit,r.professional||'Não definido',...metrics.map(k=>r[k])]);
+ const tables=[['Por setor',headers,group('sector')],['Por unidade',headers,group('unit')],['Por responsável registrado',headers,group('professional')],['Detalhamento por atendimento',detailHeaders,detailRows]];
+ shell('<section class="panel"><div class="panel-heading"><h2>Avaliações de atendimento</h2><input type="month" id="ratingMonth" value="'+e(ratingMonth)+'"></div><p>Notas de 1 a 5 atribuídas pelos gestores, agrupadas pelo mês de realização da avaliação. Cada ciclo avaliado conta uma vez. Reaberturas preservam o histórico de avaliações anteriores. Os resultados respeitam o escopo de acesso.</p><div class="stats dashboard-stats">'+cards.map(([k,v])=>'<div class="stat"><div class="stat-copy"><span>'+e(k)+'</span><strong>'+e(v)+'</strong></div></div>').join('')+'</div><div class="tools no-print"><button id="ratingCsv">Exportar CSV</button><button class="secondary" id="ratingPrint">Imprimir / salvar PDF</button></div></section>'+tables.map(([h,cols,rs])=>'<section class="panel"><h2>'+e(h)+'</h2>'+(rs.length?auditTable(cols,rs):'<p class="muted">Nenhuma avaliação neste período.</p>')+'</section>').join(''));
+ $('ratingMonth').onchange=()=>{if(!$('ratingMonth').value)return;ratingMonth=$('ratingMonth').value;ratings().catch(err=>notify(err.message))};
+ $('ratingPrint').onclick=()=>window.print();
+ $('ratingCsv').onclick=()=>downloadCsv('sigst-avaliacoes-'+ratingMonth+'.csv',[['Indicador','Resultado'],...cards,...tables.flatMap(([h,cols,rs])=>[[h],cols,...rs,[]])]);
+}
+return {executive,settings,ratings};
 }
