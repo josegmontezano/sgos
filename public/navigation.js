@@ -12,11 +12,11 @@ export function navigationModel(p){
  ...(admin?[tab('orders-ti','Ordens de TI'),tab('orders-data','Ordens de Dados')]:[]),
  ...(staff?[tab('mine','Ordens que solicitei')]:admin?[tab('mine','Minhas solicitações')]:[]),
  ...(manager?[tab('validation','Aguardando avaliação')]:[tab('agenda','Agenda de atendimento')]),
- tab('handoffs','Encaminhamentos'),...(!manager?[tab('incidents','Incidentes coletivos')]:[])
+ tab('handoffs','Encaminhamentos')
  ],[...(manager?['mine']:['sector'])]);
  const communication=module('notices',manager?'Avisos e mensagens':'Comunicação',[
  tab('notices',manager?'Comunicados recebidos':'Publicar e consultar avisos'),
- tab('alerts','Notificações'),
+ tab('alerts','Notificações'),...(!manager?[tab('incidents','Publicar incidentes coletivos')]:[]),
  ...(admin?[tab('readings','Controle de leitura')]:[tab('chat',manager?'Conversar com TI ou Dados':'Chat com gestores')])
  ]);
  const reports=module('daily',admin?'Relatórios gerenciais':manager?'Relatórios da unidade':ti?'Relatórios de TI':'Relatórios de Dados',[
