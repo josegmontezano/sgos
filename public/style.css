@@ -85,3 +85,5 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 .app-shell.nav-collapsed nav.nav-groups{gap:10px}
 .app-shell.nav-collapsed .nav-group+.nav-group{padding-top:8px}
 @media(max-width:800px){.app-shell.nav-collapsed .nav-profile{display:block}.app-shell.nav-collapsed .nav-group-title{display:block}.app-shell.nav-collapsed nav.nav-groups button{justify-content:flex-start}.app-shell.nav-collapsed nav.nav-groups button span{display:inline}}
+
+.asset-fields{border:0;margin:0;padding:0;min-width:0;grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.asset-fields:disabled{opacity:.85}.asset-fields:disabled input,.asset-fields:disabled select{cursor:default}@media(max-width:650px){.asset-fields{grid-template-columns:1fr}}
