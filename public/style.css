@@ -158,3 +158,13 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 .incident-unit-list .incident-unit[hidden],#incidentTargets[hidden]{display:none!important}
 #incidentTargets{margin-top:8px}#incidentCount{margin:8px 0;font-size:12px}
 @media(max-width:700px){.incident-unit-list{grid-template-columns:1fr}}
+
+/* Menu permanente no computador, com todos os grupos visíveis. */
+.app-shell .nav-section-heading{display:flex;align-items:center;gap:9px;min-height:32px;padding:7px 10px;border-radius:5px;color:#edf4ff;font-size:12px;font-weight:700;line-height:1.3}
+.app-shell .nav-section-heading.active{background:#ffffff12}
+.app-shell .nav-section-heading .ui-icon{flex:0 0 17px;width:17px;height:17px}
+.app-shell .nav-submenu{margin-top:0;margin-bottom:3px;gap:0}
+.app-shell nav .nav-child{min-height:27px;padding:5px 7px}
+.app-shell aside{overscroll-behavior:contain}
+.app-shell .nav-group,.app-shell .sidebar-brand,.app-shell .nav-profile,.app-shell aside footer{flex-shrink:0}
+@media(min-width:801px){.app-shell #toggleNav{display:none}.app-shell aside{transform:none}}
