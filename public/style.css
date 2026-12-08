@@ -238,3 +238,24 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .auth-content .auth-sigst-mobile{width:100%;max-width:480px;padding:0;border-radius:0;overflow:hidden}
  .auth-content .auth-sigst-mobile img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:1;object-fit:contain}
 }
+
+/* Identidade em toda a viewport, formulário sobreposto sem painel dividido. */
+.auth-layout.auth-fullscreen{position:relative;isolation:isolate;display:block;min-height:100vh;min-height:100svh;width:100%;background:#fff;border:0}
+.auth-fullscreen .auth-brand{position:fixed;inset:0;z-index:-1;display:block;min-height:0;width:100%;height:100%;margin:0;padding:0;border:0;background:white;overflow:hidden;pointer-events:none}
+.auth-fullscreen .auth-brand-inner{position:relative;display:block;width:100%;height:100%;max-width:none;margin:0;padding:0}
+.auth-fullscreen .auth-brand .sigst-auth-card{position:relative;display:block;width:100%;height:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#fff}
+.auth-fullscreen .sigst-auth-card .sigst-logo{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;aspect-ratio:auto;margin:0;border:0;border-radius:0}
+.auth-fullscreen .auth-brand::after{display:none}
+.auth-fullscreen .auth-content{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;box-sizing:border-box;width:min(390px,calc(100% - 32px));min-height:100svh;margin-left:auto;margin-right:clamp(16px,3vw,56px);padding:24px 0;background:transparent}
+.auth-fullscreen .auth-content .login{box-sizing:border-box;width:100%;max-width:none;padding:24px 26px;background:#fff;border:1px solid #d9e4ed;border-radius:14px;box-shadow:0 12px 40px #08266b25}
+.auth-fullscreen .auth-content .auth-mobile-logo{width:100%;max-width:none;margin:0 0 10px;padding:10px 14px;box-sizing:border-box;background:#fffffff5;border:1px solid #e1e8ef;border-radius:10px}
+.auth-fullscreen .auth-municipal-brand{width:min(240px,100%);margin:auto}
+.auth-fullscreen .auth-sigst-mobile{display:none}
+.auth-fullscreen .auth-foot{margin-top:10px;padding:8px;background:#fffffff5;border-radius:7px}
+@media(max-width:800px){
+ .auth-fullscreen .auth-brand{position:relative;z-index:0;inset:auto;width:100%;height:auto;aspect-ratio:1}
+ .auth-fullscreen .auth-brand-inner,.auth-fullscreen .auth-brand .sigst-auth-card{height:100%;min-height:0}
+ .auth-fullscreen .sigst-auth-card .sigst-logo{object-fit:contain}
+ .auth-fullscreen .auth-content{width:min(480px,calc(100% - 32px));min-height:0;margin:0 auto;padding:0 0 22px;justify-content:flex-start}
+ .auth-fullscreen .auth-content .login{padding:22px}
+}
