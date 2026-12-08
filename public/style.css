@@ -255,3 +255,9 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .auth-institutional .auth-input-wrap input{height:44px}
  .auth-institutional .auth-content .login .registration-entry{margin-top:12px}
 }
+
+/* Marca oficial no menu: somente símbolo e nome, sem a moldura da arte de login. */
+.app-shell .sidebar-brand{justify-content:center;align-items:center;gap:0}
+.app-shell .sidebar-new-logo{width:100%;max-width:210px;min-width:0;background:white;padding:5px 7px;border-radius:7px;overflow:hidden}
+.app-shell .sidebar-logo-crop{width:100%;aspect-ratio:940/315;position:relative;overflow:hidden}
+.app-shell .sidebar-logo-crop img{position:absolute;display:block;max-width:none;width:108.93617%;height:auto;left:-4.78723%;top:-85.71429%;margin:0;padding:0;border:0}
