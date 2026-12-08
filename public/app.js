@@ -21,7 +21,7 @@ function decorateAuth(){
  root.className='';
  const section=root.querySelector('.login');if(!section)return;
  const frame=document.createElement('div');frame.className='auth-layout auth-institutional';
- const head=document.createElement('div');head.className='auth-institutional-header';head.innerHTML=brandLogo;
+ const head=document.createElement('div');head.className='auth-institutional-header';head.innerHTML='<picture><source srcset="/municipal-login-hd.avif" type="image/avif"><img class="municipal-logo" src="/logo-sjm-transparente.svg" alt="Prefeitura de São João de Meriti — Rumo a uma nova história" width="750" height="280" decoding="async" fetchpriority="high"></picture>';
  const brand=document.createElement('div');brand.className='auth-brand';
  brand.innerHTML='<div class="auth-brand-inner"><div class="auth-sigst-art"><img src="/sigst-wordmark.svg" width="1145" height="375" alt="SIGST Saúde Meriti"><p class="auth-sigst-description">Sistema Integrado de Gestão de Serviços Tecnológicos</p><div class="auth-sigst-stripe" aria-hidden="true"></div><p class="auth-sigst-slogan">Conectando unidades, otimizando serviços com agilidade e eficiência.</p></div></div>';
  const right=document.createElement('div');right.className='auth-content';
