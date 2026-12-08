@@ -103,3 +103,23 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 .app-shell.nav-collapsed nav button[data-page=notices]{position:relative}
 @media(max-width:760px){.module-tabs{padding:7px;gap:5px}.module-tabs .module-tab{font-size:12px;padding:8px 9px;min-height:36px}.module-tabs .module-new{margin-left:0;width:100%}}
 @media print{.module-tabs{display:none!important}}
+
+/* Cabeçalho compacto: prioriza a área útil do menu */
+.app-shell aside{padding-top:14px}
+.app-shell .sidebar-brand{gap:8px;margin:0 2px 8px;padding:0 3px 8px;border-bottom:1px solid #ffffff32}
+.app-shell .sidebar-brand .sidebar-monogram{width:34px;height:34px;flex:0 0 34px;border-radius:8px;font-size:10px;letter-spacing:-.02em}
+.app-shell .sidebar-name h2{font-size:16px;line-height:1.15;margin:0;font-weight:750;letter-spacing:0}
+.app-shell .sidebar-subbrand{display:inline;font-size:12px;line-height:1.15;margin:0;font-weight:600}
+.app-shell .sidebar-name p{font-size:9px;line-height:1.2;margin:3px 0 0;display:none}
+.app-shell .nav-profile{margin:0 2px 10px;padding:6px 8px;border-radius:6px}
+.app-shell .nav-profile b{font-size:11px;line-height:1.25}
+.app-shell .nav-profile small{font-size:10px;line-height:1.2;margin-top:2px}
+.app-shell nav.nav-groups{gap:9px}
+.app-shell .nav-group+.nav-group{padding-top:8px}
+.app-shell .nav-group-title{margin-bottom:2px;padding:0 8px}
+.app-shell nav button{min-height:37px;padding:8px 10px;font-size:12px;gap:9px}
+.app-shell nav button.active{padding-left:10px}
+.app-shell.nav-collapsed .sidebar-brand{margin:0 0 8px;padding:0 0 8px}
+.app-shell.nav-collapsed .sidebar-brand .sidebar-monogram{width:40px;height:40px;flex-basis:40px}
+.app-shell.nav-collapsed nav button{padding:9px}
+@media(max-width:800px){.app-shell aside{padding-top:14px}.app-shell.nav-collapsed .sidebar-name{display:block}.app-shell.nav-collapsed .sidebar-brand{justify-content:flex-start}.app-shell.nav-collapsed .sidebar-brand .sidebar-monogram{width:34px;height:34px;flex-basis:34px}.app-shell.nav-collapsed nav button{padding:8px 10px}}
