@@ -1,6 +1,6 @@
 {
   "name": "sgos",
-  "version": "2.0.14",
+  "version": "2.0.15",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,6 +13,7 @@
     "jspdf": "4.2.1"
   },
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "sharp": "0.34.5"
   }
 }
