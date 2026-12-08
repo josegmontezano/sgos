@@ -193,3 +193,65 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 
 /* Cabeçalho municipal nos relatórios impressos, sem a nova marca gráfica. */
 @media print{.report-brand.print-only{display:flex!important;align-items:center;gap:15pt;padding-bottom:8pt;margin-bottom:12pt;border-bottom:2px solid #087443;font-size:9pt}.report-brand .municipal-logo{width:130pt;height:auto}}
+
+/* Login institucional: composição única em fundo claro, marcas oficiais e formulário real. */
+.auth-layout.auth-institutional{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(340px,1fr);grid-template-rows:auto 1fr;align-items:center;column-gap:clamp(20px,4vw,70px);row-gap:clamp(12px,2vh,24px);min-height:100vh;min-height:100svh;padding:clamp(22px,3.5vh,40px) clamp(32px,8vw,140px) clamp(32px,6vh,65px);background:#fff url('/login-institucional.svg') center/100% 100% no-repeat;border:0;box-sizing:border-box}
+.auth-institutional-header{grid-column:1/-1;display:flex;justify-content:center;align-items:center;min-width:0}
+.auth-institutional-header .municipal-logo{width:clamp(230px,25vw,405px);height:auto;display:block;max-width:100%}
+.auth-institutional .auth-brand{display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none;padding:0;margin:0;overflow:visible;color:#08266b;min-width:0;min-height:0}
+.auth-institutional .auth-brand::after{display:none}
+.auth-institutional .auth-brand-inner{width:100%;max-width:760px;margin:0;padding:0;position:relative}
+.auth-sigst-art{width:100%;position:relative;aspect-ratio:1024/510;overflow:hidden;mix-blend-mode:multiply}
+.auth-sigst-art>img{display:block;position:absolute;left:0;top:-52%;width:100%;height:auto;max-width:none;margin:0}
+.auth-institutional .auth-content{width:100%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0;margin:0;background:transparent}
+.auth-institutional .auth-content .login{position:relative;overflow:hidden;width:100%;max-width:520px;margin:0;padding:clamp(22px,3vw,34px);border-radius:24px;border:1px solid #c8d7ea;background:#fffffff9;box-shadow:0 12px 40px #143b782a,0 3px 10px #143b780b;color:#173348}
+.auth-institutional .login::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(118deg,#08266b 0 35%,#087443 35% 66%,#ffb800 66% 100%)}
+.auth-access-symbol{display:flex;align-items:center;justify-content:center;margin:0 auto 8px;width:66px;height:66px;background:#e6f4ef;border-radius:50%}
+.auth-access-symbol svg{width:44px;height:44px}
+.auth-institutional .auth-content .login h1{color:#08266b;text-align:center;font-size:clamp(23px,2.4vw,33px);line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0 0 14px}
+.auth-institutional .auth-content .login form{margin-top:18px;gap:13px}
+.auth-institutional .auth-content .login #notice:empty{display:none}
+.auth-institutional .auth-content .auth-signin form{gap:14px}
+.auth-sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.auth-institutional .auth-input-wrap{position:relative;display:flex;align-items:center}
+.auth-institutional .auth-input-wrap input{width:100%;height:49px;border:1px solid #a8b9ce;border-radius:9px;background:#fff;color:#173348;padding:12px 14px 12px 45px;font-size:15px;font-weight:400}
+.auth-institutional .auth-input-wrap input::placeholder{color:#6d7684;opacity:1}
+.auth-institutional .auth-password-wrap input{padding-right:47px}
+.auth-input-icon{position:absolute;left:14px;width:21px;height:21px;color:#657382;pointer-events:none}
+.auth-institutional .auth-content .login form .auth-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:35px;height:35px;min-height:0;background:transparent;color:#5d6a7b;border:0;box-shadow:none;padding:6px;display:flex;align-items:center;justify-content:center}
+.auth-eye svg{width:21px;height:21px}
+.auth-eye.is-visible{color:#087443!important}
+.auth-login-options{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.auth-remember{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px;cursor:pointer;color:#304151}
+.auth-remember input{width:16px;height:16px;accent-color:#087443;margin:0;flex:none}
+.auth-institutional .auth-content .login #resetActions{margin:0}
+.auth-institutional .auth-content .login form .auth-reset-link{display:inline;min-height:0;width:auto;padding:4px 0;border:0;background:transparent;color:#08266b;text-decoration:underline;font-size:13px;font-weight:600;box-shadow:none}
+.auth-institutional .auth-content .login form .auth-enter{display:flex;align-items:center;justify-content:center;gap:8px;min-height:49px;padding:11px 16px;background:linear-gradient(180deg,#0752bd,#08266b);color:white;border:0;border-radius:10px;font-size:18px;font-weight:700;box-shadow:none}
+.auth-enter svg{width:23px;height:23px}
+.auth-institutional .auth-content .login .registration-entry{margin-top:15px;padding:11px 12px;border-radius:8px;background:#f3f7fc;border:1px solid #e2eaf3}
+.auth-institutional .auth-content .login .registration-entry p{font-size:11px;margin:3px 0 8px}
+.auth-institutional .auth-content .login .registration-entry button{width:100%;min-height:34px;padding:7px 9px;font-size:12px}
+.auth-institutional .login>.muted{margin:12px 0 0;font-size:10.5px;line-height:1.45}
+.auth-institutional .auth-foot{font-size:10px;margin-top:12px;color:#53677c}
+.auth-institutional button:focus-visible,.auth-institutional input:focus-visible{outline:2px solid #087443;outline-offset:2px}
+@media(max-width:1050px){.auth-layout.auth-institutional{padding-left:5vw;padding-right:5vw;column-gap:3vw}}
+@media(max-width:800px){
+ .auth-layout.auth-institutional{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:16px;padding:23px 18px 35px;background-size:auto 100%;background-position:center}
+ .auth-institutional-header{grid-column:auto}
+ .auth-institutional-header .municipal-logo{width:min(260px,68vw)}
+ .auth-institutional .auth-brand{display:flex}
+ .auth-institutional .auth-brand-inner{max-width:470px}
+ .auth-institutional .auth-content .login{max-width:470px;padding:23px}
+ .auth-institutional .auth-access-symbol{width:52px;height:52px}
+ .auth-institutional .auth-access-symbol svg{width:36px;height:36px}
+}
+@media(max-height:800px) and (min-width:801px){
+ .auth-layout.auth-institutional{padding-top:18px;padding-bottom:22px;row-gap:10px}
+ .auth-institutional-header .municipal-logo{width:clamp(230px,22vw,330px)}
+ .auth-institutional .auth-content .login{padding:22px 26px}
+ .auth-institutional .auth-access-symbol{width:52px;height:52px}
+ .auth-institutional .auth-access-symbol svg{width:36px;height:36px}
+ .auth-institutional .auth-content .auth-signin form{margin-top:14px;gap:11px}
+ .auth-institutional .auth-input-wrap input{height:44px}
+ .auth-institutional .auth-content .login .registration-entry{margin-top:12px}
+}
