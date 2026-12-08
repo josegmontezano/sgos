@@ -1,4 +1,3 @@
-import {jsPDF} from 'jspdf';
 
 const blue=[32,68,139],green=[13,115,76],gray=[92,105,121],paper=[243,247,252];
 const fmtDate=s=>s?String(s).slice(0,10).split('-').reverse().join('/'):'-';
@@ -19,7 +18,8 @@ const backlogHeaders=['Protocolo','Unidade','Setor / serviço','Prioridade','Sit
 function movementRows(a){return a.filter(r=>r.moved).map(r=>[r.protocol_code,r.unit,r.sector+'\n'+r.category,r.priority,events(r),snapshotStatus(r)])}
 function backlogRows(a){return a.filter(r=>r.pending_now).sort((a,b)=>Number(b.overdue_now)-Number(a.overdue_now)||String(a.resolution_due||'').localeCompare(String(b.resolution_due||''))).map(r=>[r.protocol_code,r.unit,r.sector+'\n'+r.category,r.priority,snapshotStatus(r)+(r.overdue_now?' | SLA excedido':''),dt(r.resolution_due)])}
 
-export function makeDailyReportPdf(data,meta){
+export async function makeDailyReportPdf(data,meta){
+ const {jsPDF}=await import('jspdf');
  const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
  doc.setProperties({title:'SIGST - Relatório diário '+fmtDate(data.date),author:'Secretaria Municipal de Saúde de São João de Meriti',subject:'Gestão de serviços tecnológicos'});
  const W=297,H=210,M=12,usable=W-2*M;let y=0;
@@ -60,7 +60,7 @@ export function makeDailyReports(x){
  shell('<section class="panel"><h2>Relatório geral diário em PDF</h2><p>Consulte todas as ordens autorizadas diretamente na base, sem depender dos registros carregados na tela. Selecione a data e os filtros para estratificar a produção e o passivo.</p><form class="fields" id="dailyForm"><label>Data de referência<input type="date" name="date" required max="'+dateNow()+'" value="'+e(filter.date)+'"></label><label>Setor'+(p.role==='staff'?'<input name="sector" readonly value="'+e(p.sector)+'">':select('sector',visibleSectors(),filter.sector,'Todos os setores autorizados'))+'</label><label class="wide">Unidade'+(p.role==='requester'?'<input name="unit" readonly value="'+e(p.unit)+'">':select('unit',unitNames,filter.unit,'Todas as unidades autorizadas'))+'</label><label>Situação atual'+select('status',statuses,filter.status,'Todas as situações')+'</label><label>Prioridade atual'+select('priority',priorities,filter.priority,'Todas as prioridades')+'</label><label>Estratificação principal<select name="group">'+keys.map(([k,l])=>'<option value="'+k+'" '+(filter.group===k?'selected':'')+'>'+e(l)+'</option>').join('')+'</select></label><label><span>Detalhamento</span><span><input type="checkbox" name="detail" '+(filter.detail?'checked':'')+'> Incluir protocolos e pendências</span></label><div class="wide tools"><button type="submit">Consultar relatório</button><button type="button" id="dailyPdf" class="secondary">Baixar PDF diário</button></div></form><p class="muted">Eventos do dia selecionado; pendências e SLA refletem a posição atual da base. O PDF contém apenas informações institucionais autorizadas, sem identificadores cadastrais de profissionais ou pacientes.</p></section><div id="dailyResults"></div>');
  const form=$('dailyForm');const run=async()=>{readFilters(form);await fetchReport();draw()};
  form.onsubmit=async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;try{await run()}catch(err){notify(err.message)}finally{b.disabled=false}};
- $('dailyPdf').onclick=async()=>{const b=$('dailyPdf');if(!form.reportValidity())return;b.disabled=true;try{await run();await ops.auditExport('Relatório diário PDF');makeDailyReportPdf(data,meta()).save('SIGST-Relatorio-Diario-'+data.date+'.pdf')}catch(err){notify(err.message)}finally{b.disabled=false}};
+ $('dailyPdf').onclick=async()=>{const b=$('dailyPdf');if(!form.reportValidity())return;b.disabled=true;try{await run();await ops.auditExport('Relatório diário PDF');(await makeDailyReportPdf(data,meta())).save('SIGST-Relatorio-Diario-'+data.date+'.pdf')}catch(err){notify(err.message)}finally{b.disabled=false}};
  try{await run()}catch(err){notify(err.message)}
  }
  return {page};
