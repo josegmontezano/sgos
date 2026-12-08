@@ -10,7 +10,7 @@ export function navigationModel(p){
  ...(admin?[tab('orders-ti','TI'),tab('orders-data','Dados')]:[]),
  ...(!manager?[tab('mine','Minhas ordens'),tab('agenda','Agenda')]:[]),
  tab('handoffs','Encaminhamentos')
- ],['sector','new',...(manager?['mine']:[])]);
+ ],['new',...(manager?['mine']:['sector'])]);
  const communication=module('notices','Central de comunicação',[
  tab('notices','Comunicados'),tab('alerts','Notificações'),
  ...(admin?[tab('readings','Controle de leitura')]:[tab('chat','Chat interno')])
