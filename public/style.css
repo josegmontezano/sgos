@@ -139,3 +139,12 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 .app-shell nav .nav-parent .chat-nav-count,.app-shell nav .nav-child .chat-nav-count{margin-left:0}
 @media(min-width:801px){.app-shell.nav-collapsed .nav-submenu,.app-shell.nav-collapsed .nav-chevron{display:none!important}.app-shell.nav-collapsed .nav-parent{position:relative}.app-shell.nav-collapsed .nav-parent .chat-nav-count{position:absolute;right:0;top:0;font-size:9px}}
 @media(max-width:800px){.app-shell.nav-collapsed .nav-parent>span,.app-shell.nav-collapsed .nav-child>span{display:block}.app-shell.nav-collapsed nav .nav-child{justify-content:flex-start;padding:6px 7px}.app-shell.nav-collapsed .nav-parent .chat-nav-count{position:static}.app-shell .nav-submenu{margin-left:16px}}
+
+/* Acesso rápido ao chat em qualquer área autorizada */
+.app-shell .floating-chat{position:fixed;right:24px;bottom:max(24px,env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #ffffff40;border-radius:28px;min-height:52px;padding:12px 18px;background:#087446;color:#fff;font-size:14px;font-weight:700;box-shadow:0 6px 22px #142c4b40}
+.app-shell .floating-chat:hover{background:#075d39}
+.app-shell .floating-chat:focus-visible{outline:3px solid #eab82f;outline-offset:3px}
+.app-shell .floating-chat .ui-icon{width:23px;height:23px}
+.app-shell .floating-chat .chat-nav-count{position:absolute;right:-5px;top:-6px;min-width:22px;border:2px solid white}
+@media(max-width:800px){.app-shell .floating-chat{right:15px;bottom:max(16px,env(safe-area-inset-bottom));width:54px;height:54px;padding:0;border-radius:50%}.app-shell .floating-chat>span{display:none}.app-shell.nav-mobile-open .floating-chat{display:none}}
+@media print{.app-shell .floating-chat{display:none!important}}
