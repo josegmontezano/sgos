@@ -210,3 +210,15 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 .report-brand{border-bottom:2px solid #087443}
 @media(max-width:800px){.auth-content .auth-sigst-mobile{display:block;background:#fff;border-radius:7px;padding:5px}.auth-content .auth-sigst-mobile img{width:100%;height:auto}.auth-content .auth-mobile-logo{gap:8px;margin-bottom:15px}}
 @media print{.report-brand.print-only{display:flex!important;align-items:center;gap:15pt;padding-bottom:8pt;margin-bottom:12pt;font-size:9pt}.report-brand .print-brand-pair{flex-wrap:nowrap;gap:9pt}.report-brand .municipal-logo,.report-brand .sigst-logo{width:95pt;height:auto}.print-heading .print-brand-pair{flex-wrap:nowrap;gap:8pt}.print-heading .print-brand-pair .municipal-logo,.print-heading .print-brand-pair .sigst-logo{width:94pt!important;height:auto}.print-heading{gap:10pt!important}}
+
+/* Arte SIGST integral — proporção quadrada, nunca recortada. */
+.auth-brand .sigst-auth-card{width:min(100%,390px);max-width:390px;padding:0;overflow:hidden;margin-bottom:16px}
+.sigst-auth-card .sigst-logo{width:100%;max-width:390px;height:auto;aspect-ratio:1;object-fit:contain}
+.auth-brand .brand-full-name{display:none}
+.auth-brand .brand-purpose{margin-top:8px}
+.sidebar-sigst-logo{width:min(100%,148px);max-width:148px;padding:0;overflow:hidden}
+.sidebar-sigst-logo img{width:100%;max-height:none;height:auto;aspect-ratio:1;object-fit:contain}
+.auth-content .auth-sigst-mobile img{max-width:220px;margin:auto;aspect-ratio:1;object-fit:contain}
+.print-heading .print-brand-pair .sigst-logo{width:130px;height:auto;aspect-ratio:1;object-fit:contain}
+@media(max-width:800px){.auth-content .auth-sigst-mobile{width:min(220px,100%);padding:0}.sidebar-sigst-logo{width:132px}}
+@media print{.print-heading .print-brand-pair .sigst-logo,.report-brand .print-brand-pair .sigst-logo{width:100pt!important;height:auto;aspect-ratio:1}}
