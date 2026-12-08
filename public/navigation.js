@@ -17,24 +17,24 @@ export function navigationModel(p){
  const communication=module('notices',manager?'Avisos e mensagens':'Comunicação',[
  tab('notices',manager?'Comunicados recebidos':'Publicar e consultar avisos'),
  tab('alerts','Notificações'),...(!manager?[tab('incidents','Publicar incidentes coletivos')]:[]),
- ...(admin?[tab('readings','Controle de leitura')]:[tab('chat',manager?'Conversar com TI ou Dados':'Chat com gestores')])
+ ...(admin?[tab('readings','Controle de leitura')]:[])
  ]);
  const reports=module('daily',admin?'Relatórios gerenciais':manager?'Relatórios da unidade':ti?'Relatórios de TI':'Relatórios de Dados',[
  tab('daily','Relatório diário PDF'),tab('monthly','Relatório mensal'),tab('reports','Consulta personalizada / CSV'),tab('ratings',manager?'Avaliações da unidade':'Avaliações de atendimento')]);
  const services=module('services',admin?'Gestão de serviços':'Catálogo de serviços',admin?[tab('services','Catálogo'),tab('settings','Configuração do catálogo'),tab('sla','Prazos de atendimento (SLA)')]:[]);
  if(admin)return [
  group('Gestão municipal',[overview,orders,reports]),
- group('Comunicação e patrimônio',[communication,module('inventory','Inventários de TI e Dados')]),
+ group('Comunicação e patrimônio',[communication,module('chat','Chat interno'),module('inventory','Inventários de TI e Dados')]),
  group('Administração',[module('team','Controle de acessos'),services,module('audit','Auditoria')]),
  group('Apoio',[module('knowledge','Manuais')])
  ];
  if(staff)return [
- group(ti?'Operação de TI':'Operação de Dados',[overview,orders,communication]),
+ group(ti?'Operação de TI':'Operação de Dados',[overview,orders,communication,module('chat','Chat interno')]),
  group('Gestão do setor',[module('inventory',ti?'Inventário de TI':'Inventário de Dados e consulta TI'),reports,module('team','Minha equipe')]),
  group('Apoio',[services,module('knowledge','Manuais'),module('mydata','Meus dados')])
  ];
  return [
- group('Minha unidade',[overview,orders,communication,reports]),
+ group('Minha unidade',[overview,orders,communication,module('chat','Chat interno'),reports]),
  group('Apoio',[services,module('knowledge','Manuais'),module('mydata','Meus dados')])
  ];
 }
