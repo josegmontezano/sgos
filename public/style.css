@@ -190,3 +190,23 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 .registration-editor .registration-info{border-bottom:1px solid #e2e9ef;padding-bottom:9px}
 .registration-editor .requested-summary{margin:4px 0}
 @media(max-width:700px){.registration-summary{padding:10px;gap:7px}.registration-person b{font-size:12px}.registration-person small{font-size:10px}.registration-editor{padding:10px}}
+
+/* Identidade institucional SIGST — duas marcas, funções distintas */
+:root{--blue:#08266b;--green:#087443;--yellow:#ffb800}
+.auth-brand{background:linear-gradient(145deg,#08266b 0%,#194584 52%,#087443 100%);border-bottom-color:#ffb800}
+.auth-brand .sigst-auth-card{display:flex;align-items:center;justify-content:center;max-width:365px;width:100%;padding:13px 18px;margin-bottom:24px;background:#fff;border-radius:12px}
+.sigst-auth-card .sigst-logo{display:block;width:100%;height:auto;max-width:300px}
+.auth-content .auth-mobile-logo{width:min(330px,90%);flex-direction:column;gap:12px}
+.auth-municipal-brand{width:min(320px,100%)}
+.auth-content .auth-sigst-mobile{display:none;width:min(265px,100%)}
+.app-shell aside{background:linear-gradient(155deg,#08266b 0%,#153467 68%,#102a51 100%)}
+.app-shell .sidebar-brand{justify-content:center;padding:0 0 8px;margin-bottom:8px}
+.sidebar-sigst-logo{background:#fff;width:100%;max-width:218px;padding:6px 8px;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.sidebar-sigst-logo img{display:block;width:100%;height:auto;max-height:65px;object-fit:contain}
+.app-shell .sidebar-stripe{background:linear-gradient(90deg,#08266b 0 33.33%,#087443 33.33% 66.66%,#ffb800 66.66%)}
+.print-brand-pair{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.print-heading .print-brand-pair .municipal-logo{width:145px;max-width:100%;height:auto}
+.print-heading .print-brand-pair .sigst-logo{width:150px;max-width:100%;height:auto;background:#fff}
+.report-brand{border-bottom:2px solid #087443}
+@media(max-width:800px){.auth-content .auth-sigst-mobile{display:block;background:#fff;border-radius:7px;padding:5px}.auth-content .auth-sigst-mobile img{width:100%;height:auto}.auth-content .auth-mobile-logo{gap:8px;margin-bottom:15px}}
+@media print{.report-brand.print-only{display:flex!important;align-items:center;gap:15pt;padding-bottom:8pt;margin-bottom:12pt;font-size:9pt}.report-brand .print-brand-pair{flex-wrap:nowrap;gap:9pt}.report-brand .municipal-logo,.report-brand .sigst-logo{width:95pt;height:auto}.print-heading .print-brand-pair{flex-wrap:nowrap;gap:8pt}.print-heading .print-brand-pair .municipal-logo,.print-heading .print-brand-pair .sigst-logo{width:94pt!important;height:auto}.print-heading{gap:10pt!important}}
