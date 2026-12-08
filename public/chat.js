@@ -4,7 +4,7 @@ export function makeChat(x){
  const enabled=()=>{const p=profile();return !!(p&&p.active&&['staff','requester'].includes(p.role))};
  const rpc=(name,body={})=>ops.rpc(name,body);
  function reset(){clearInterval(timer);timer=null;selected='';contacts=[];inbox=[];owner='';lastRendered='';draftId=null;messages=[];hasOlder=false;shownThread=''}
- function badge(n){const b=$('chatUnread');if(b){b.textContent=n>99?'99+':String(n);b.hidden=!n}const nav=document.querySelector('[data-page="chat"]');if(nav){nav.setAttribute('aria-label','Chat interno'+(n?' - '+n+' mensagens não lidas':''));const mark=nav.querySelector('.chat-nav-count');if(mark){mark.textContent=n>99?'99+':String(n);mark.hidden=!n}}}
+ function badge(n){document.querySelectorAll('nav [data-page="notices"],.module-tabs [data-page="chat"]').forEach(el=>{const mark=el.querySelector('.chat-nav-count');if(mark){mark.textContent=n>99?'99+':String(n);mark.hidden=!n}el.setAttribute('aria-label',(el.dataset.page==='chat'?'Chat interno':'Central de comunicação')+(n?' - '+n+' mensagens de chat não lidas':''))})}
  const label=c=>c.role==='requester'?c.name+' — '+c.unit:c.name+' — '+c.sector;
  function renderContacts(){const el=$('chatContacts');if(!el)return;const q=($('chatSearch')?.value||'').trim().toLocaleLowerCase('pt-BR'),sector=$('chatSector')?.value||'';const rows=contacts.filter(c=>(!sector||c.sector===sector)&&label(c).toLocaleLowerCase('pt-BR').includes(q));
  el.innerHTML=rows.length?rows.map(c=>'<button type="button" class="secondary chat-contact" data-chat-contact="'+e(c.id)+'"><b>'+e(c.name)+'</b><small>'+e(c.role==='requester'?c.unit:c.sector)+'</small></button>').join(''):'<p class="muted">Nenhum contato ativo neste filtro.</p>';
