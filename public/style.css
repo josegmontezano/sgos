@@ -168,3 +168,25 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 .app-shell aside{overscroll-behavior:contain}
 .app-shell .nav-group,.app-shell .sidebar-brand,.app-shell .nav-profile,.app-shell aside footer{flex-shrink:0}
 @media(min-width:801px){.app-shell #toggleNav{display:none}.app-shell aside{transform:none}}
+
+/* Controle de acesso compacto: dados de edição visíveis só ao expandir. */
+#registrationForms,#teamMembers{display:grid;gap:6px;margin-top:12px}
+#registrationForms .user-permission,#teamMembers .user-permission{display:block;margin:0;padding:0;border:1px solid #dce5ef;border-radius:8px;box-shadow:none;min-width:0;overflow:hidden}
+#registrationForms .user-permission[hidden],#teamMembers .user-permission[hidden]{display:none!important}
+.registration-details{display:block;min-width:0}
+.registration-summary{display:flex;align-items:center;gap:12px;padding:10px 13px;cursor:pointer;list-style:none;min-height:49px;background:#fff;user-select:none}
+.registration-summary::-webkit-details-marker{display:none}
+.registration-summary:hover{background:#f4f8fc}
+.registration-summary:focus-visible{outline:2px solid #20448b;outline-offset:-2px}
+.registration-person{display:grid;gap:3px;flex:1;min-width:0;overflow-wrap:anywhere}
+.registration-person b{font-size:13px;line-height:1.35;color:#203952}
+.registration-person small{font-size:11px;color:#65788a;line-height:1.35}
+.registration-summary .status-pill{flex:none;white-space:nowrap}
+.registration-expand{flex:0 0 7px;width:7px;height:7px;border-right:2px solid #50708e;border-bottom:2px solid #50708e;transform:rotate(45deg);margin:0 4px 4px 2px}
+.registration-details[open] .registration-expand{transform:rotate(225deg);margin-bottom:0}
+.registration-details[open]>.registration-summary{background:#edf4fc;border-bottom:1px solid #dae5f0}
+.registration-details:not([open])>.registration-editor{display:none!important}
+.registration-editor{padding:13px;gap:12px}
+.registration-editor .registration-info{border-bottom:1px solid #e2e9ef;padding-bottom:9px}
+.registration-editor .requested-summary{margin:4px 0}
+@media(max-width:700px){.registration-summary{padding:10px;gap:7px}.registration-person b{font-size:12px}.registration-person small{font-size:10px}.registration-editor{padding:10px}}
