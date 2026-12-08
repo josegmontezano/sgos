@@ -1,5 +1,5 @@
 
-const blue=[32,68,139],green=[13,115,76],gray=[92,105,121],paper=[243,247,252];
+const blue=[8,38,107],green=[8,116,67],gray=[92,105,121],paper=[243,247,252];
 const fmtDate=s=>s?String(s).slice(0,10).split('-').reverse().join('/'):'-';
 const dt=s=>s?new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}):'-';
 const dateNow=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -21,10 +21,21 @@ function backlogRows(a){return a.filter(r=>r.pending_now).sort((a,b)=>Number(b.o
 export async function makeDailyReportPdf(data,meta){
  const {jsPDF}=await import('jspdf');
  const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+ const loadLogo=async src=>{try{const img=new Image();img.src=src;await img.decode();const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);return {data:canvas.toDataURL('image/png'),width:canvas.width,height:canvas.height}}catch{return null}};
+ const [municipal,sigst]=await Promise.all([loadLogo('/logo-sjm-transparente.svg'),loadLogo('/sigst-logo.png')]);
  doc.setProperties({title:'SIGST - Relatório diário '+fmtDate(data.date),author:'Secretaria Municipal de Saúde de São João de Meriti',subject:'Gestão de serviços tecnológicos'});
  const W=297,H=210,M=12,usable=W-2*M;let y=0;
  const tx=(v,x,z,size=9,color=[33,45,60],bold=false,options={})=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...color);doc.text(safeText(v),x,z,options)};
- function header(){doc.setFillColor(...blue);doc.rect(0,0,W,26,'F');tx('SIGST - SAÚDE MERITI',M,10,15,[255,255,255],true);tx('Secretaria Municipal de Saúde de São João de Meriti',M,17,9,[255,255,255]);tx('RELATÓRIO DIÁRIO | '+fmtDate(data.date),W-M,11,11,[255,255,255],true,{align:'right'});tx('Emissão: '+dt(data.generated_at),W-M,18,8,[255,255,255],false,{align:'right'});doc.setFillColor(...green);doc.rect(0,26,W,1.5,'F');y=35}
+ function header(){
+  doc.setFillColor(255,255,255);doc.rect(0,0,W,26,'F');
+  const logo=(img,x,w)=>{if(!img)return false;const scale=Math.min(w/img.width,16/img.height);doc.addImage(img.data,'PNG',x,4+(16-img.height*scale)/2,img.width*scale,img.height*scale);return true};
+  if(!logo(municipal,M,48))tx('SÃO JOÃO DE MERITI',M,12,9,blue,true);
+  if(!logo(sigst,M+54,50))tx('SIGST - SAÚDE MERITI',M+54,12,10,blue,true);
+  tx('RELATÓRIO DIÁRIO | '+fmtDate(data.date),W-M,10,11,blue,true,{align:'right'});
+  tx('Secretaria Municipal de Saúde de São João de Meriti',W-M,15,8,gray,false,{align:'right'});
+  tx('Emissão: '+dt(data.generated_at),W-M,20,8,gray,false,{align:'right'});
+  doc.setFillColor(...blue);doc.rect(0,26,W/3,1.5,'F');doc.setFillColor(...green);doc.rect(W/3,26,W/3,1.5,'F');doc.setFillColor(255,184,0);doc.rect(W*2/3,26,W/3,1.5,'F');y=35
+ }
  function next(){doc.addPage();header()}
  function need(h){if(y+h>H-16)next()}
  function paragraph(text,size=9){doc.setFont('helvetica','normal');doc.setFontSize(size);const lines=doc.splitTextToSize(safeText(text),usable);need(lines.length*4.5+2);doc.setTextColor(...gray);doc.text(lines,M,y);y+=lines.length*4.5+3}
