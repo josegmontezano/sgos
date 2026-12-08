@@ -123,3 +123,19 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 .app-shell.nav-collapsed .sidebar-brand .sidebar-monogram{width:40px;height:40px;flex-basis:40px}
 .app-shell.nav-collapsed nav button{padding:9px}
 @media(max-width:800px){.app-shell aside{padding-top:14px}.app-shell.nav-collapsed .sidebar-name{display:block}.app-shell.nav-collapsed .sidebar-brand{justify-content:flex-start}.app-shell.nav-collapsed .sidebar-brand .sidebar-monogram{width:34px;height:34px;flex-basis:34px}.app-shell.nav-collapsed nav button{padding:8px 10px}}
+
+/* Navegação vertical com submenus recolhíveis; sem abas em balões no topo. */
+.app-shell .nav-module{display:grid;gap:2px;min-width:0}
+.app-shell .nav-submenu{display:grid;gap:1px;margin:2px 0 5px 17px;padding-left:7px;border-left:1px solid #ffffff35;min-width:0}
+.app-shell .nav-submenu[hidden]{display:none!important}
+.app-shell nav .nav-parent{width:100%;text-align:left;align-items:center}
+.app-shell .nav-parent>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.app-shell .nav-chevron{flex:0 0 7px;width:7px;height:7px;border-right:1.5px solid #b9d1ef;border-bottom:1.5px solid #b9d1ef;transform:rotate(-45deg);margin-right:2px}
+.app-shell .nav-parent[aria-expanded=true] .nav-chevron{transform:rotate(45deg)}
+.app-shell nav .nav-child{display:flex;align-items:center;justify-content:flex-start;min-height:29px;padding:6px 7px;font-size:11.5px;line-height:1.3;font-weight:500;color:#e0ebfa;gap:6px;background:transparent;border-radius:4px;text-align:left;white-space:normal}
+.app-shell nav .nav-child>span{flex:1;overflow-wrap:anywhere;min-width:0}
+.app-shell nav .nav-child.is-current{color:#fff;background:#ffffff17;box-shadow:inset 2px 0 #94d1ff;font-weight:700}
+.app-shell nav .nav-child:hover{background:#ffffff10}
+.app-shell nav .nav-parent .chat-nav-count,.app-shell nav .nav-child .chat-nav-count{margin-left:0}
+@media(min-width:801px){.app-shell.nav-collapsed .nav-submenu,.app-shell.nav-collapsed .nav-chevron{display:none!important}.app-shell.nav-collapsed .nav-parent{position:relative}.app-shell.nav-collapsed .nav-parent .chat-nav-count{position:absolute;right:0;top:0;font-size:9px}}
+@media(max-width:800px){.app-shell.nav-collapsed .nav-parent>span,.app-shell.nav-collapsed .nav-child>span{display:block}.app-shell.nav-collapsed nav .nav-child{justify-content:flex-start;padding:6px 7px}.app-shell.nav-collapsed .nav-parent .chat-nav-count{position:static}.app-shell .nav-submenu{margin-left:16px}}
