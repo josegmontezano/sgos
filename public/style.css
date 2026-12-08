@@ -298,3 +298,6 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 .app-shell .sidebar-logo-crop{position:static;aspect-ratio:auto;overflow:visible}
 .app-shell .sidebar-logo-crop img{position:static;width:100%;height:auto;max-width:100%;margin:0}
 @media(max-width:800px){.auth-institutional .auth-sigst-art .auth-sigst-description{margin:8px 0 10px}.auth-sigst-stripe{height:4px;margin-bottom:9px}.auth-institutional .auth-sigst-art .auth-sigst-slogan{font-size:12px}}
+
+.auth-institutional-header picture{display:flex;justify-content:center;max-width:100%;width:auto}
+.auth-institutional-header .municipal-logo{mix-blend-mode:multiply;object-fit:contain;image-rendering:auto}
