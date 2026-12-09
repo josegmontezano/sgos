@@ -5,7 +5,7 @@ export function navigationModel(p){
  const tab=(id,label)=>({id,label});
  const module=(id,label,tabs=[],aliases=[])=>({id,label,tabs,aliases});
  const group=(label,items)=>({label,items});
- const overview=module('home',admin?'Painel gerencial':manager?'Painel da unidade':ti?'Painel de TI':'Painel de Dados',[tab('home','Visão geral'),...(admin?[tab('executive','Indicadores e produtividade')]:[]),tab('ratings','Avaliação de desempenho')]);
+ const overview=module('home',admin?'Painel gerencial':manager?'Painel da unidade':ti?'Painel de TI':'Painel de Dados',[tab('home','Visão geral'),...((admin||ti||manager)?[tab('internet','Monitoramento de internet')]:[]),...(admin?[tab('executive','Indicadores e produtividade')]:[]),tab('ratings','Avaliação de desempenho')]);
  const orders=module('protocols',admin?'Ordens de serviço':manager?'Solicitações da unidade':ti?'Atendimentos de TI':'Atendimentos de Dados',[
  tab('protocols',admin?'Todos os protocolos':manager?'Ordens da minha unidade':'Ordens do meu setor'),
  tab('new','Abrir ordem de serviço'),
