@@ -519,3 +519,24 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell #stockPager label select{min-width:75px;width:auto}
 }
 @media screen and (max-width:800px){.app-shell .stock-sheet-scroll{max-height:60vh}.app-shell .stock-sheet-actions{gap:8px}.app-shell .stock-sheet-toolbar .tools label{max-width:none}.app-shell .stock-sheet-table .sheet-code{width:100px;min-width:100px;max-width:100px}}
+
+/* SIGST — categorias expansíveis na planilha */
+@media screen{
+ .app-shell .stock-category-tabs{display:grid;gap:9px;min-width:0}
+ .app-shell .stock-category-help{font-size:12px;margin:0 0 3px;line-height:1.5}
+ .app-shell .stock-category{border:1px solid #d5e0ed;border-radius:10px;background:#fff;min-width:0;overflow:hidden}
+ .app-shell button.stock-category-toggle{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:0;padding:14px 16px;background:#f4f7fb;color:#08266b;box-shadow:none;min-height:57px;white-space:normal}
+ .app-shell button.stock-category-toggle:hover{background:#eaf1fb}
+ .app-shell .stock-category.is-open>.stock-category-toggle{background:#eaf5ee;border-bottom:1px solid #c7e0d2;color:#075b39}
+ .app-shell .stock-category-chevron{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px;flex:none}
+ .app-shell .stock-category.is-open .stock-category-chevron{transform:rotate(45deg);margin-top:-4px}
+ .app-shell .stock-category-name{font-weight:700;font-size:14px;flex:1;min-width:0}
+ .app-shell .stock-category-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+ .app-shell .stock-category-meta strong{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}
+ .app-shell .stock-category-meta span,.app-shell .stock-category-meta small{font-size:11px;color:#52657c;font-weight:400}
+ .app-shell .stock-category-meta .stock-category-drafts{color:#865b00}
+ .app-shell .stock-category-panel{min-width:0;padding:12px}
+ .app-shell .stock-category-panel[hidden]{display:none!important}
+ .app-shell .stock-category-content{min-width:0}
+}
+@media screen and (max-width:800px){.app-shell button.stock-category-toggle{padding:12px;gap:8px}.app-shell .stock-category-name{font-size:13px}.app-shell .stock-category-meta{gap:4px}.app-shell .stock-category-panel{padding:8px}.app-shell .stock-category-meta small{max-width:110px}}
