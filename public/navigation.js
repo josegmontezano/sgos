@@ -5,7 +5,7 @@ export function navigationModel(p){
  const tab=(id,label)=>({id,label});
  const module=(id,label,tabs=[],aliases=[])=>({id,label,tabs,aliases});
  const group=(label,items)=>({label,items});
- const overview=module('home',admin?'Painel gerencial':manager?'Painel da unidade':ti?'Painel de TI':'Painel de Dados',admin?[tab('home','Visão geral'),tab('executive','Indicadores e produtividade')]:[]);
+ const overview=module('home',admin?'Painel gerencial':manager?'Painel da unidade':ti?'Painel de TI':'Painel de Dados',[tab('home','Visão geral'),...(admin?[tab('executive','Indicadores e produtividade')]:[]),tab('ratings','Avaliação de desempenho')]);
  const orders=module('protocols',admin?'Ordens de serviço':manager?'Solicitações da unidade':ti?'Atendimentos de TI':'Atendimentos de Dados',[
  tab('protocols',admin?'Todos os protocolos':manager?'Ordens da minha unidade':'Ordens do meu setor'),
  tab('new','Abrir ordem de serviço'),
@@ -20,7 +20,7 @@ export function navigationModel(p){
  ...(admin?[tab('readings','Controle de leitura')]:[])
  ]);
  const reports=module('daily',admin?'Relatórios gerenciais':manager?'Relatórios da unidade':ti?'Relatórios de TI':'Relatórios de Dados',[
- tab('daily','Estratificação de relatórios'),tab('ratings',manager?'Avaliações da unidade':'Avaliações de atendimento')],['monthly','reports']);
+ tab('daily','Estratificação de relatórios')],['monthly','reports']);
  const services=module('services',admin?'Gestão de serviços':'Catálogo de serviços',admin?[tab('services','Catálogo'),tab('settings','Configuração do catálogo'),tab('sla','Prazos de atendimento (SLA)')]:[]);
  if(admin)return [
  group('Gestão municipal',[overview,orders,reports]),
