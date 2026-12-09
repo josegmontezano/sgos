@@ -456,3 +456,26 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 @media screen and (max-width:360px){
  .app-shell .dashboard-stats .stat{flex-direction:column}
 }
+
+/* SIGST — áreas independentes de estoque */
+@media screen{
+ .app-shell .stock-area-heading{margin:0 0 14px}
+ .app-shell .stock-area-heading h3{margin:0 0 6px;color:var(--sigst-blue)}
+ .app-shell .stock-area-heading p{margin:0;line-height:1.5}
+ .app-shell .stock-area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px;margin-bottom:24px}
+ .app-shell button.stock-area-card{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0;min-height:116px;text-align:left;white-space:normal;padding:15px 14px;border:1px solid #cfdced;border-radius:12px;background:#fff;color:#08266b;box-shadow:0 2px 8px #15386b08}
+ .app-shell button.stock-area-card:hover{background:#f0f6fc;border-color:#9cb8db}
+ .app-shell button.stock-area-card.is-selected{background:#edf6f1;border:2px solid #087443;padding:14px 13px;color:#075b39;box-shadow:0 3px 10px #08744315}
+ .app-shell .stock-area-card span{font-size:12px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+ .app-shell .stock-area-card strong{font-size:25px;font-weight:750;line-height:1.15}
+ .app-shell .stock-area-card small{font-size:11px;line-height:1.4;color:#52657c;font-weight:400}
+ .app-shell .stock-area-detail{border-top:1px solid #dbe5ec;padding-top:20px}
+ .app-shell .stock-area-detail>h2{margin:0 0 16px;color:#08266b}
+ .app-shell .stock-area-detail .stock-filters{margin-bottom:16px}
+ .app-shell #stockList input[type=checkbox]{width:18px;height:18px;min-height:0}
+}
+@media screen and (max-width:800px){
+ .app-shell .stock-area-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+ .app-shell button.stock-area-card{min-height:106px;padding:12px 11px}
+ .app-shell button.stock-area-card.is-selected{padding:11px 10px}
+}
