@@ -11,8 +11,7 @@ export function navigationModel(p){
  tab('new','Abrir ordem de serviço'),
  ...(admin?[tab('orders-ti','Ordens de TI'),tab('orders-data','Ordens de Dados')]:[]),
  ...(staff?[tab('mine','Ordens que solicitei')]:admin?[tab('mine','Minhas solicitações')]:[]),
- ...(manager?[tab('validation','Aguardando avaliação')]:[tab('agenda','Agenda de atendimento')]),
- tab('handoffs','Encaminhamentos')
+ ...(manager?[tab('validation','Aguardando avaliação')]:[tab('agenda','Agenda de atendimento')])
  ],[...(manager?['mine']:['sector'])]);
  const communication=module('notices',manager?'Avisos e mensagens':'Comunicação',[
  tab('notices',manager?'Comunicados recebidos':'Publicar e consultar avisos'),
