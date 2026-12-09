@@ -552,3 +552,17 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell .stock-sheet-actions #sheetPending{display:inline-block;width:auto;flex:0 1 auto;font-size:10px;line-height:1.4;margin:0 0 0 2px;color:#53647b}
 }
 @media screen and (max-width:480px){.app-shell .stock-sheet-actions{gap:6px}.app-shell .stock-sheet-actions #sheetSave,.app-shell .stock-sheet-actions #sheetDiscard{padding:0 10px}.app-shell .stock-sheet-actions #sheetPending{font-size:10px}}
+
+/* SIGST — filtros compactos sobre a planilha única */
+@media screen{
+ .app-shell .stock-category-tabs{display:grid;gap:8px;min-width:0;margin:0 0 12px}
+ .app-shell .stock-category-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#08266b;font-size:12px;font-weight:700}
+ .app-shell #stockClearFilters{font-size:11px;min-height:28px;padding:4px 10px;white-space:nowrap}
+ .app-shell .stock-category-buttons{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:7px}
+ .app-shell button.stock-category-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;width:auto;min-height:35px;padding:7px 12px;border:1px solid #dce5ef;border-radius:7px;background:#eef3fa;color:#284466;box-shadow:none;font-size:11px;line-height:1.3;font-weight:650;white-space:nowrap}
+ .app-shell button.stock-category-button:hover{background:#e3edf9;border-color:#9fb6d7}
+ .app-shell button.stock-category-button.is-current{background:#08266b;color:#fff;border-color:#08266b}
+ .app-shell .stock-category-button .stock-category-count{font-size:10px;font-weight:700;opacity:.85;font-variant-numeric:tabular-nums}
+ .app-shell .stock-category-content{min-width:0}
+}
+@media screen and (max-width:480px){.app-shell .stock-category-buttons{gap:5px}.app-shell button.stock-category-button{min-height:32px;padding:6px 9px}}
