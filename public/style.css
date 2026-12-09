@@ -394,3 +394,65 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell .topbar{border-top-width:3px}
  .app-shell aside{border-right:1px solid #d6e1ee}
 }
+
+/* SIGST — ritmo e espaçamento dos quadros internos */
+@media screen{
+ .app-shell{--space-panel:22px;--space-grid:18px;--space-field:16px;--space-inline:12px}
+ .app-shell .workspace{padding:24px clamp(18px,2vw,32px) 28px}
+ .app-shell .workspace-title{padding:16px 20px;margin:0 0 var(--space-panel)}
+ .app-shell .workspace>.panel,.app-shell #unifiedReportResults>.panel{margin:0 0 var(--space-panel);padding:var(--space-panel)}
+ .app-shell .workspace>.panel:last-child,.app-shell #unifiedReportResults>.panel:last-child{margin-bottom:0}
+ .app-shell .panel-heading{gap:var(--space-inline);padding-bottom:14px;margin-bottom:18px}
+ .app-shell .panel>h2{margin:0 0 12px;line-height:1.35}
+ .app-shell .panel>h3{margin:18px 0 8px;line-height:1.4}
+ .app-shell .panel>p{line-height:1.55;margin:0 0 14px}
+ .app-shell .panel>p:last-child{margin-bottom:0}
+ .app-shell .dashboard-intro{gap:var(--space-inline);margin-bottom:18px}
+ .app-shell .section-label{gap:var(--space-inline);margin:0 0 14px}
+ .app-shell .stats,.app-shell .dashboard-stats{gap:var(--space-grid)}
+ .app-shell .stat,.app-shell .dashboard-stats .stat{padding:16px 15px;gap:12px;min-width:0;align-items:flex-start}
+ .app-shell .stat-copy{min-width:0;overflow-wrap:anywhere}
+ .app-shell .stat-copy span{line-height:1.45}
+ .app-shell .stat-copy small{margin-top:5px;line-height:1.4}
+ .app-shell .dashboard-stats .stat strong{margin:6px 0 3px}
+ .app-shell .analytics-grid,.app-shell .dashboard-columns{gap:var(--space-grid);margin-top:var(--space-panel);margin-bottom:var(--space-panel);align-items:stretch}
+ .app-shell .analytics-grid>.panel,.app-shell .dashboard-columns>.panel{margin:0;padding:var(--space-panel);min-width:0}
+ .app-shell .chart-heading{gap:12px;margin-bottom:15px}
+ .app-shell .chart-heading p{line-height:1.5}
+ .app-shell .fields,.app-shell .details{gap:var(--space-field)}
+ .app-shell .fields label{gap:7px;min-width:0}
+ .app-shell .details>div{padding:12px 14px;line-height:1.45}
+ .app-shell .details b{margin-bottom:6px}
+ .app-shell .tools{gap:var(--space-inline);row-gap:10px}
+ .app-shell .workspace>.tools{margin-bottom:16px}
+ .app-shell .list-filters{margin-bottom:16px}
+ .app-shell .table-scroll{margin-top:12px}
+ .app-shell .protocol-table th{padding:12px}
+ .app-shell .protocol-table td{padding:11px 12px;line-height:1.4}
+ .app-shell .service-group{padding:16px}
+ .app-shell .service-row{gap:12px;padding:13px 0}
+ .app-shell .notice-item,.app-shell .handoff-record{padding:16px;margin:14px 0}
+ .app-shell .registration-summary{gap:12px;padding:12px 14px}
+ .app-shell .registration-editor{padding:16px;gap:14px}
+ .app-shell .access-request-fields{padding:18px}
+ .app-shell .chat-grid{gap:var(--space-grid);margin-top:16px}
+ .app-shell .page-footer{margin-top:24px;padding-top:14px}
+}
+@media screen and (max-width:1120px){
+ .app-shell{--space-grid:14px;--space-panel:18px}
+ .app-shell .stat,.app-shell .dashboard-stats .stat{padding:14px 12px;gap:9px}
+}
+@media screen and (max-width:800px){
+ .app-shell{--space-panel:15px;--space-grid:12px;--space-field:13px;--space-inline:10px}
+ .app-shell .workspace{padding:16px 12px 20px}
+ .app-shell .workspace-title{padding:12px 14px;margin-bottom:16px}
+ .app-shell .stat,.app-shell .dashboard-stats .stat{padding:12px 10px;gap:8px}
+ .app-shell .panel-heading{padding-bottom:11px;margin-bottom:14px}
+ .app-shell .protocol-table th,.app-shell .protocol-table td{padding:9px 10px}
+ .app-shell .registration-summary{padding:10px 11px;gap:8px}
+ .app-shell .registration-editor{padding:12px}
+ .app-shell .service-group,.app-shell .notice-item,.app-shell .handoff-record,.app-shell .access-request-fields{padding:13px}
+}
+@media screen and (max-width:360px){
+ .app-shell .dashboard-stats .stat{flex-direction:column}
+}
