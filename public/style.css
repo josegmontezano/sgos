@@ -301,3 +301,96 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
 
 .auth-institutional-header picture{display:flex;justify-content:center;max-width:100%;width:auto}
 .auth-institutional-header .municipal-logo{mix-blend-mode:multiply;object-fit:contain;image-rendering:auto}
+
+/* SIGST — tema institucional integrado 2026-12-09 */
+@media screen{
+.app-shell{
+ --sigst-surface:#fff;--sigst-canvas:#f4f7fb;--sigst-border:#d6e1ee;
+ --sigst-shadow:0 4px 16px #08266b0a;--sigst-radius:12px;
+ --sigst-tricolor:linear-gradient(90deg,#08266b 0 36%,#087443 36% 69%,#ffb800 69% 100%);
+ --ink:#20344e;--muted:#52647a;--line:var(--sigst-border);
+ background:var(--sigst-canvas);color:var(--ink);
+}
+.app-shell main{background:linear-gradient(150deg,#f7faff 0%,#f1f6fb 64%,#f3f8f6 100%);min-height:100vh}
+.app-shell aside{background:#fff;color:var(--sigst-blue);border-right:1px solid var(--sigst-border);box-shadow:3px 0 16px #08266b0a}
+.app-shell aside::before{content:"";display:block;flex:0 0 4px;height:4px;border-radius:4px;background:var(--sigst-tricolor);margin:0 0 14px}
+.app-shell .sidebar-brand{padding:3px 0 12px;margin:0 2px 10px;border-bottom:1px solid var(--sigst-border)}
+.app-shell .sidebar-new-logo{background:transparent;padding:3px 4px;border-radius:0}
+.app-shell .nav-profile{background:#edf3fc;border:1px solid #d4e1f2;border-radius:8px;padding:9px 10px}
+.app-shell .nav-profile b{color:var(--sigst-blue)}
+.app-shell .nav-profile small{color:var(--muted)}
+.app-shell nav .nav-group-title{color:#4b607d;font-size:10px;letter-spacing:.08em}
+.app-shell .nav-group+.nav-group{border-top-color:#e1e8f1}
+.app-shell nav button,.app-shell .nav-section-heading{color:#213b60;background:transparent;box-shadow:none;border:0}
+.app-shell nav button:hover:not(:disabled),.app-shell nav .nav-child:hover:not(:disabled){background:#edf3fc;color:var(--sigst-blue)}
+.app-shell nav button.active,.app-shell nav .nav-child.is-current{background:var(--sigst-blue);color:#fff;box-shadow:inset 3px 0 var(--sigst-yellow);font-weight:700}
+.app-shell nav button.active:hover:not(:disabled),.app-shell nav .nav-child.is-current:hover:not(:disabled){background:var(--sigst-blue-hover);color:#fff}
+.app-shell .nav-section-heading.active{background:#e8f3ef;color:#075b39}
+.app-shell .nav-submenu{border-left-color:#c9d9ed}
+.app-shell nav .nav-child{color:#385474;background:transparent}
+.app-shell .nav-chevron{border-color:#627e9d}
+.app-shell .nav-parent.active .nav-chevron{border-color:#fff}
+.app-shell aside footer{border-top-color:#d6e1ee;color:#354c67}
+.app-shell aside footer span{color:#52647a}
+.app-shell .municipal-footer>.ui-icon{color:var(--sigst-green)}
+.app-shell .cityline{color:#9db8d8}
+.app-shell .sidebar-stripe{background:var(--sigst-tricolor);border:0;height:4px}
+.app-shell .topbar{background:#fff;border-bottom:1px solid var(--sigst-border);border-top:4px solid transparent;border-image:var(--sigst-tricolor) 1 0 0 0;box-shadow:0 3px 12px #08266b0a}
+.app-shell .header-municipal{border-left-color:var(--sigst-border)}
+.app-shell .global-search>div{background:#f5f8fc;border-color:var(--sigst-border);border-radius:9px}
+.app-shell .avatar{background:#e6f4ef;color:#075b39;border:1px solid #c6e6d7}
+.app-shell .user-card b{color:var(--sigst-blue)}
+.app-shell .workspace-title{padding:15px 18px 16px;margin:0 0 15px;border:1px solid var(--sigst-border);border-radius:var(--sigst-radius);background:linear-gradient(110deg,#fff 55%,#edf5fc 100%);box-shadow:var(--sigst-shadow);border-left:4px solid var(--sigst-green)}
+.app-shell .workspace-title .eyebrow{color:#536987}
+.app-shell .workspace-title h1{color:var(--sigst-blue);font-weight:780}
+.app-shell .panel{background:#fff;border-color:var(--sigst-border);border-radius:var(--sigst-radius);box-shadow:var(--sigst-shadow)}
+.app-shell .panel-heading{border-bottom-color:#e1e8f1}
+.app-shell .panel h2,.app-shell .section-label h2,.app-shell .chart-heading>.ui-icon{color:var(--sigst-blue)}
+.app-shell .dashboard-hero{background:linear-gradient(110deg,#fff,#eef5fc);border:1px solid var(--sigst-border);border-bottom:4px solid var(--sigst-green);color:var(--sigst-blue);box-shadow:var(--sigst-shadow)}
+.app-shell .dashboard-hero h2,.app-shell .hero-kicker{color:var(--sigst-blue)}
+.app-shell .dashboard-hero p{color:var(--muted)}
+.app-shell .hero-art{color:#7ea8d6}
+.app-shell .dashboard-stats .stat,.app-shell .stat{border-radius:var(--sigst-radius);box-shadow:var(--sigst-shadow);border-color:var(--sigst-border);border-top:3px solid var(--sigst-blue)}
+.app-shell .stat.stat-green{border-top-color:var(--sigst-green)}
+.app-shell .stat.stat-yellow{border-top-color:var(--sigst-yellow)}
+.app-shell .stat.stat-red{border-top-color:var(--sigst-danger)}
+.app-shell .stat-green strong{color:#075b39}
+.app-shell .stat-yellow strong{color:#704d00}
+.app-shell .stat-red strong{color:var(--sigst-danger)}
+.app-shell .table-scroll{border-color:var(--sigst-border);border-radius:9px}
+.app-shell .protocol-table th{background:#eaf1fb;color:var(--sigst-blue);border-bottom:2px solid #c5d7ed}
+.app-shell .protocol-table td{border-top-color:#e3eaf3}
+.app-shell .protocol-table tr:nth-child(even) td{background:#f8fafd}
+.app-shell .protocol-table tr:hover td{background:#eef5fc}
+.app-shell input:not([type=checkbox]):not([type=radio]),.app-shell select,.app-shell textarea{border-color:#c6d5e5;border-radius:8px;color:var(--ink)}
+.app-shell input[type=checkbox],.app-shell input[type=radio]{accent-color:var(--sigst-green)}
+.app-shell .fields label{color:#233b59}
+.app-shell .details div,.app-shell .access-request-fields{background:#f6f9fd;border-color:var(--sigst-border)}
+.app-shell .protocol-preview{border-left-color:var(--sigst-green);background:#edf5fc;color:var(--sigst-blue)}
+.app-shell .service-group,.app-shell .notice-item,.app-shell .chat-list,.app-shell .chat-conversation{border-color:var(--sigst-border);border-radius:var(--sigst-radius)}
+.app-shell .service-code,.app-shell .status-pill:not(.success):not(.pending):not(.danger):not(.muted){background:var(--sigst-light-blue);color:var(--sigst-blue)}
+.app-shell .bar{background:#e2eaf3}
+.app-shell .bar span{background:var(--sigst-green)}
+.app-shell .timeline{border-left-color:#91c9af}
+.app-shell .notice-dialog-head{background:var(--sigst-blue);border-bottom:4px solid var(--sigst-yellow)}
+.app-shell .notice-item.unread{border-left-color:var(--sigst-green);background:#f4faf7}
+.app-shell .chat-list,.app-shell .chat-messages{background:#f3f7fc}
+.app-shell .chat-mine{background:#e2f3e9;color:#075b39}
+.app-shell .chat-theirs{background:white;border-color:var(--sigst-border)}
+.app-shell .chat-list .chat-active{background:#e6effb!important;border-color:#90add1!important}
+.app-shell .registration-summary:hover,.app-shell .registration-details[open]>.registration-summary{background:#edf3fc}
+.app-shell .registration-person b{color:var(--sigst-blue)}
+.app-shell .page-footer{border-top-color:var(--sigst-border);color:var(--muted)}
+.app-shell .floating-chat[data-page="chat"]{background:var(--sigst-green);color:white}
+.app-shell .floating-chat[data-page="chat"]:hover{background:#065633}
+.app-shell .topbar button.secondary{color:var(--sigst-blue)}
+.app-shell .global-search input:focus-visible{outline:none}
+.app-shell nav button:focus-visible{outline:2px solid var(--sigst-green);outline-offset:2px}
+.app-shell nav button.active:focus-visible,.app-shell nav .nav-child.is-current:focus-visible{outline-color:#a67400}
+}
+@media screen and (max-width:800px){
+ .app-shell .workspace-title{padding:12px 13px;margin-bottom:12px}
+ .app-shell .workspace-title h1{font-size:24px}
+ .app-shell .topbar{border-top-width:3px}
+ .app-shell aside{border-right:1px solid #d6e1ee}
+}
