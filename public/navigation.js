@@ -20,7 +20,7 @@ export function navigationModel(p){
  ...(admin?[tab('readings','Controle de leitura')]:[])
  ]);
  const reports=module('daily',admin?'Relatórios gerenciais':manager?'Relatórios da unidade':ti?'Relatórios de TI':'Relatórios de Dados',[
- tab('daily','Relatório diário PDF'),tab('monthly','Relatório mensal'),tab('reports','Consulta personalizada / CSV'),tab('ratings',manager?'Avaliações da unidade':'Avaliações de atendimento')]);
+ tab('daily','Estratificação de relatórios'),tab('ratings',manager?'Avaliações da unidade':'Avaliações de atendimento')],['monthly','reports']);
  const services=module('services',admin?'Gestão de serviços':'Catálogo de serviços',admin?[tab('services','Catálogo'),tab('settings','Configuração do catálogo'),tab('sla','Prazos de atendimento (SLA)')]:[]);
  if(admin)return [
  group('Gestão municipal',[overview,orders,reports]),
