@@ -1090,3 +1090,41 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell .stock-sheet-panel .stock-sheet-scroll{max-height:none!important}
  .app-shell .stock-sheet-panel #stockPager{justify-content:flex-start}
 }
+
+/* SIGST 2.0.40 - impressão institucional e documentos A4 */
+@media print{
+ @page{size:A4;margin:13mm}
+ html,body,.app-shell,.app-shell main,.app-shell .workspace{background:#fff!important;color:#233446!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:0!important}
+ .app-shell .panel{box-shadow:none!important;border:1px solid #d3dfed;border-radius:5pt;padding:11pt;margin:0 0 12pt;break-inside:auto;overflow:visible}
+ .app-shell .report-brand.print-only,.app-shell .print-order .print-heading{display:block!important;border:0;border-bottom:3pt solid #087443;padding:0 0 10pt;margin:0 0 14pt;break-inside:avoid}
+ .app-shell .print-brand-pair{display:flex!important;justify-content:space-between;align-items:center;width:100%;gap:15pt;margin-bottom:10pt}
+ .app-shell .print-brand-pair img{height:42pt!important;width:auto!important;max-width:45%!important;object-fit:contain}
+ .app-shell .print-brand-pair .municipal-logo{order:-1}
+ .app-shell .print-institution{display:flex;flex-direction:column;gap:3pt;color:#08266b;font-size:10pt;padding-bottom:6pt;border-bottom:2pt solid #08266b}
+ .app-shell .print-institution small,.app-shell .print-issued,.app-shell .print-context{font-size:8pt;color:#52657c;line-height:1.45}
+ .app-shell .print-document-title{font-size:15pt;font-weight:750;color:#08266b;margin:9pt 0 5pt}
+ .app-shell .print-context{margin:4pt 0;overflow-wrap:anywhere}
+ .app-shell .print-order .print-heading-text{border:0;padding:0;gap:3pt}
+ .app-shell .print-order .print-heading-text span{font-size:15pt;color:#08266b}
+ .app-shell .print-order .print-heading-text small{font-size:9pt}
+ .app-shell .institutional-print-footer.print-only{display:block!important;border-top:1pt solid #cddbea;color:#52657c;padding-top:8pt;margin-top:12pt;font-size:8pt;break-inside:avoid}
+ .app-shell .panel h2,.app-shell .panel h3{color:#08266b;break-after:avoid}
+ .app-shell .panel h2{font-size:12pt;margin:0 0 9pt}
+ .app-shell .panel h3{font-size:10pt}
+ .app-shell .stats,.app-shell .dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7pt;margin:10pt 0}
+ .app-shell .stat{padding:8pt;min-height:0;break-inside:avoid;border:1px solid #d3dfed;border-top:2pt solid #08266b;box-shadow:none}
+ .app-shell .stat strong{font-size:15pt;color:#08266b}
+ .app-shell .stat-copy span{font-size:8pt}
+ .app-shell .table-scroll,.app-shell .movement-table-scroll,.app-shell .stock-sheet-scroll{overflow:visible!important;max-height:none!important;height:auto!important;border:0;margin:7pt 0 0}
+ .app-shell .protocol-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:auto;line-height:1.35;font-size:8pt;border-collapse:collapse}
+ .app-shell .protocol-table thead{display:table-header-group}
+ .app-shell .protocol-table th{position:static!important;background:#08266b!important;color:#fff!important;font-size:8pt;white-space:normal;overflow-wrap:anywhere;padding:6pt 4pt}
+ .app-shell .protocol-table td{padding:5pt 4pt;overflow-wrap:anywhere;white-space:normal;border-bottom:1px solid #dce5ef}
+ .app-shell .protocol-table tr{break-inside:avoid}
+ .app-shell .protocol-table tr:nth-child(even) td{background:#f0f5fb!important}
+ .app-shell .movement-table-scroll th:first-child,.app-shell .movement-table-scroll td:first-child{display:none!important}
+ .app-shell .stock-column-grip,.app-shell .sheet-check,.app-shell .sheet-row-actions,.app-shell .floating-chat,.app-shell input[type=checkbox],.app-shell #notice{display:none!important}
+ .app-shell .handoff-record,.app-shell .timeline article{break-inside:avoid}
+ .app-shell .signatures{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

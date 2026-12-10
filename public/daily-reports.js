@@ -1,3 +1,4 @@
+import {createPdfBrand} from './pdf-brand.js';
 
 const blue=[8,38,107],green=[8,116,67],gray=[92,105,121],paper=[243,247,252];
 const fmtDate=s=>s?String(s).slice(0,10).split('-').reverse().join('/'):'-';
@@ -29,21 +30,10 @@ export async function makeDailyReportPdf(data,meta){
  const isPeriod=data.kind==='period',label=reportLabel(data),names=isPeriod?periodMetricNames:metricNames;
  const {jsPDF}=await import('jspdf');
  const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
- const loadLogo=async src=>{try{const img=new Image();img.src=src;await img.decode();const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);return {data:canvas.toDataURL('image/png'),width:canvas.width,height:canvas.height}}catch{return null}};
- const municipal=await loadLogo('/logo-sjm-transparente.svg');
- doc.setProperties({title:'SIGST - Relatório gerencial '+label,author:'Secretaria Municipal de Saúde de São João de Meriti',subject:'Gestão de serviços tecnológicos'});
+ const brand=await createPdfBrand(doc,{title:isPeriod?'Relatório gerencial por período':'Relatório diário de atividades',subtitle:'Referência: '+label,issuedAt:data.generated_at});
  const W=297,H=210,M=12,usable=W-2*M;let y=0;
  const tx=(v,x,z,size=9,color=[33,45,60],bold=false,options={})=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...color);doc.text(safeText(v),x,z,options)};
- function header(){
-  doc.setFillColor(255,255,255);doc.rect(0,0,W,26,'F');
-  const logo=(img,x,w)=>{if(!img)return false;const scale=Math.min(w/img.width,16/img.height);doc.addImage(img.data,'PNG',x,4+(16-img.height*scale)/2,img.width*scale,img.height*scale);return true};
-  if(!logo(municipal,M,48))tx('SÃO JOÃO DE MERITI',M,12,9,blue,true);
-  tx('SIGST - SAÚDE MERITI',M+54,12,10,blue,true);
-  tx((isPeriod?'RELATÓRIO POR PERÍODO | ':'RELATÓRIO DIÁRIO | ')+label,W-M,10,10,blue,true,{align:'right'});
-  tx('Secretaria Municipal de Saúde de São João de Meriti',W-M,15,8,gray,false,{align:'right'});
-  tx('Emissão: '+dt(data.generated_at),W-M,20,8,gray,false,{align:'right'});
-  doc.setFillColor(...blue);doc.rect(0,26,W/3,1.5,'F');doc.setFillColor(...green);doc.rect(W/3,26,W/3,1.5,'F');doc.setFillColor(255,184,0);doc.rect(W*2/3,26,W/3,1.5,'F');y=35
- }
+ function header(){y=brand.header()}
  function next(){doc.addPage();header()}
  function need(h){if(y+h>H-16)next()}
  function paragraph(text,size=9){doc.setFont('helvetica','normal');doc.setFontSize(size);const lines=doc.splitTextToSize(safeText(text),usable);need(lines.length*4.5+2);doc.setTextColor(...gray);doc.text(lines,M,y);y+=lines.length*4.5+3}
@@ -61,7 +51,7 @@ export async function makeDailyReportPdf(data,meta){
  paragraph((isPeriod?'Os totais representam protocolos do recorte de abertura. ':'Contagens de eventos podem superar o número de protocolos distintos. ')+'O relatório não inclui campos de CPF, CNS, e-mail, descrição original nem conteúdo de mensagens.');
  const ordered=[...keys].sort((a,b)=>Number(b[0]===meta.group)-Number(a[0]===meta.group));for(const [key,label] of ordered)table([label,...(isPeriod?periodHeaders:aggregateHeaders).slice(1)],isPeriod?periodBreakdown(data.rows,key):breakdown(data.rows,key),[91,23,28,25,25,27,27,27],'2. Estratificação por '+label.toLowerCase());
  if(meta.detail){if(isPeriod){table(periodDetailHeaders,periodDetailRows(data.rows),[42,63,52,20,45,51],'3. Ordens abertas no período')}else{table(movementHeaders,movementRows(data.rows),[42,63,52,20,57,39],'3. Protocolos movimentados no dia')}table(backlogHeaders,backlogRows(data.rows),[42,69,55,23,51,33],'4. Pendências atuais e prazos')}
- const total=doc.getNumberOfPages();for(let p=1;p<=total;p++){doc.setPage(p);doc.setDrawColor(210,221,235);doc.line(M,H-12,W-M,H-12);tx('Uso institucional restrito | SIGST - relatório emitido sob as permissões do usuário',M,H-6,8,gray);tx(p+' / '+total,W-M,H-6,8,gray,false,{align:'right'})}return doc;
+ return brand.finish();
 }
 
 export function makeDailyReports(x){
