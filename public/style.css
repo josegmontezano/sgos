@@ -885,3 +885,119 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell .sheet-move-cell small{font-size:10px;line-height:1.35;color:#52657c;margin-top:4px}
  .app-shell .sheet-movement-help{font-size:11px;margin:0}
 }
+
+/* SIGST 2.0.34 — ritmo visual confortável, sem ampliar a planilha desnecessariamente. */
+@media screen{
+ .app-shell{--ui-gap:16px;--ui-inset:20px;--ui-control:40px;--space-panel:20px;--space-grid:16px;--space-field:16px;--space-inline:12px}
+ .app-shell .workspace{padding:20px clamp(16px,1.8vw,28px) 26px}
+ .app-shell .workspace-title{padding:14px 18px;margin-bottom:18px}
+ .app-shell .panel,.app-shell .workspace>.panel,.app-shell #unifiedReportResults>.panel{padding:20px;margin-bottom:18px}
+ .app-shell .panel-heading,.app-shell .protocol-heading{gap:14px;padding-bottom:14px;margin-bottom:16px}
+ .app-shell .panel-heading p,.app-shell .chart-heading p{margin-top:6px}
+ .app-shell .panel>h2{margin-bottom:14px}
+ .app-shell .panel>h3{margin:16px 0 10px}
+ .app-shell .panel>p{margin-bottom:14px;line-height:1.55}
+ .app-shell .panel>form,.app-shell .panel>.fields{margin-top:16px}
+ .app-shell .panel>label+label,.app-shell .panel>label+input,.app-shell .panel>label+form{margin-top:14px}
+ .app-shell .fields,.app-shell .asset-fields,.app-shell .details,.app-shell #unifiedReportForm{gap:16px 20px}
+ .app-shell .fields label,.app-shell .panel>label{gap:7px;line-height:1.45}
+ .app-shell .fields input:not([type=checkbox]):not([type=radio]),.app-shell .fields select,.app-shell .fields textarea{min-height:40px;padding:9px 12px}
+ .app-shell .fields textarea{min-height:84px}
+ .app-shell .fields>.wide.tools,.app-shell form.fields>.wide:has(>button){padding-top:4px}
+ .app-shell .tools,.app-shell .list-filters{gap:12px;row-gap:12px}
+ .app-shell .tools button,.app-shell .panel-heading button,.app-shell .protocol-heading>button{min-height:38px;padding:9px 14px}
+ .app-shell .list-filters{margin-bottom:14px}
+ .app-shell .list-filters input,.app-shell .list-filters select{min-height:40px;padding:9px 11px}
+ .app-shell .workspace .tools>input:not([type=checkbox]):not([type=radio]),.app-shell .workspace .tools>select{padding:9px 11px;min-height:40px}
+ .app-shell .stats,.app-shell .dashboard-stats{gap:14px}
+ .app-shell .stat,.app-shell .dashboard-stats .stat{padding:15px;gap:11px}
+ .app-shell .stat-copy span{line-height:1.45}
+ .app-shell .analytics-grid,.app-shell .dashboard-columns{gap:16px;margin:18px 0}
+ .app-shell .analytics-grid>.panel,.app-shell .dashboard-columns>.panel{padding:18px;margin:0}
+ .app-shell .dashboard-intro{gap:14px;margin-bottom:16px}
+ .app-shell .chart-heading{gap:12px;margin-bottom:14px}
+ .app-shell .details>div{padding:13px 14px}
+ .app-shell .details b{margin-bottom:6px}
+ .app-shell .panel .table-scroll{margin-top:14px}
+ .app-shell .protocol-table:not(.stock-sheet-table) th,.app-shell .protocol-table:not(.stock-sheet-table) td{padding:11px 12px}
+ .app-shell .table-footer{gap:12px;padding-top:12px;margin-top:12px}
+ .app-shell .page-buttons{gap:6px}
+ .app-shell .service-catalog,.app-shell .chat-grid{gap:16px;margin-top:16px}
+ .app-shell .service-group,.app-shell .access-request-fields,.app-shell .chat-conversation,.app-shell .chat-list{padding:16px}
+ .app-shell .service-row{gap:12px;padding:12px 0}
+ .app-shell .timeline article{padding:13px 0}
+ .app-shell .notice-item,.app-shell .handoff-record,.app-shell .knowledge-article,.app-shell .sla-rule,.app-shell .catalog-edit{padding:16px;margin:12px 0}
+ .app-shell .notice-item-heading{gap:12px;margin-bottom:12px}
+ .app-shell .notice-message{margin:8px 0 14px}
+ .app-shell .notice-dialog-content{padding:18px}
+ .app-shell .registration-summary{padding:12px 14px;gap:12px}
+ .app-shell .registration-editor{padding:16px;gap:14px 18px}
+ .app-shell .chat-compose{gap:12px;margin-top:12px}
+ .app-shell .chat-list label{margin:10px 0;gap:7px}
+ .app-shell .chat-messages{gap:10px;padding:12px}
+ .app-shell .stock-workspace,.app-shell .movement-workspace,.app-shell .connectivity-workspace,.app-shell #unifiedReportResults{gap:16px}
+ .app-shell .stock-workspace>.panel,.app-shell .movement-workspace>.panel,.app-shell .connectivity-workspace>.panel,.app-shell #unifiedReportResults>.panel{margin:0}
+ .app-shell .stock-overview .panel-heading,.app-shell .stock-sheet-panel .panel-heading{padding-bottom:12px;margin-bottom:14px}
+ .app-shell .stock-area-grid{gap:12px;margin-bottom:16px}
+ .app-shell button.stock-area-card,.app-shell button.stock-area-card.is-selected{padding:12px 13px;min-height:88px;gap:6px}
+ .app-shell button.stock-area-card.is-selected{padding:11px 12px}
+ .app-shell .stock-area-detail{padding-top:14px}
+ .app-shell .stock-area-detail>h2{margin-bottom:12px}
+ .app-shell .stock-area-detail .stock-filters,.app-shell .movement-filters{gap:14px 16px;margin-bottom:14px}
+ .app-shell .stock-report-tools,.app-shell .movement-export{margin-top:14px;margin-bottom:10px}
+ .app-shell .stock-dashboard-details{margin-top:14px;padding:12px 14px}
+ .app-shell .stock-sheet-panel{padding:16px}
+ .app-shell .stock-sheet-toolbar{gap:12px;margin-bottom:14px}
+ .app-shell .stock-sheet-actions{gap:10px}
+ .app-shell .stock-sheet-actions #sheetSave,.app-shell .stock-sheet-actions #sheetDiscard,.app-shell .stock-sheet-actions #sheetResetWidths{min-height:38px;height:auto;padding:9px 13px}
+ .app-shell .stock-sheet-toolbar .stock-sheet-help,.app-shell .sheet-movement-help{font-size:12px;line-height:1.5}
+ .app-shell .stock-bulk-tools{padding:14px;gap:12px;row-gap:12px;align-items:flex-end}
+ .app-shell .stock-bulk-tools label{gap:7px}
+ .app-shell .stock-bulk-tools select{min-height:38px;padding:8px 10px}
+ .app-shell .stock-category-tabs{gap:10px;margin-bottom:12px}
+ .app-shell .stock-category-buttons{gap:8px}
+ .app-shell button.stock-category-button{min-height:35px;padding:7px 11px}
+ .app-shell .stock-sheet-table th{padding:10px 8px}
+ .app-shell .stock-sheet-table.stock-resizable th{padding-right:15px}
+ .app-shell .stock-sheet-table .stock-sheet-readonly{padding:9px 8px}
+ .app-shell .stock-sheet-table .stock-sheet-cell input,.app-shell .stock-sheet-table .stock-sheet-cell select{min-height:38px;padding:8px}
+ .app-shell .stock-sheet-table .stock-sheet-cell select{padding-right:17px}
+ .app-shell .stock-sheet-table .sheet-row-actions{gap:6px;padding:6px}
+ .app-shell .stock-sheet-table .sheet-row-actions button{min-height:27px;padding:5px 6px}
+ .app-shell .stock-sheet-table .sheet-move-cell .sheet-inline-move{padding:8px 7px;min-height:32px;gap:6px}
+ .app-shell .sheet-move-cell small{margin-top:6px}
+ .app-shell #stockPager{gap:10px;margin-top:14px}
+ .app-shell #stockEditor .asset-fields,.app-shell .stock-legacy-assets .asset-fields,.app-shell #stockEditor .fields{gap:16px}
+ .app-shell .sheet-movement-panel,.app-shell .movement-form{padding:18px;margin:10px 0 14px}
+ .app-shell .sheet-movement-panel .panel-heading{padding-bottom:12px;margin-bottom:16px}
+ .app-shell .sheet-movement-panel .fields,.app-shell .movement-form{gap:16px 20px}
+ .app-shell .sheet-movement-panel .fields>.wide.tools,.app-shell .movement-form>.wide{margin-top:4px;padding-top:14px;border-top:1px solid #dce5ef;gap:12px;display:flex;flex-wrap:wrap;align-items:center}
+ .app-shell .sheet-movement-panel [data-hint]{line-height:1.5}
+ .app-shell .sheet-pending-move{padding:14px;gap:12px;margin-top:12px}
+ .app-shell .sheet-pending-move p{margin:6px 0}
+ .app-shell .nav-group{gap:4px}
+ .app-shell .nav-group+.nav-group{padding-top:10px}
+ .app-shell nav .nav-child{min-height:33px;padding:7px 9px}
+ .auth-institutional .auth-content .login form{gap:16px}
+}
+@media screen and (max-width:800px){
+ .app-shell .workspace{padding:14px 12px 22px}
+ .app-shell .workspace-title{padding:12px 14px;margin-bottom:14px}
+ .app-shell .panel,.app-shell .workspace>.panel,.app-shell #unifiedReportResults>.panel{padding:15px;margin-bottom:14px}
+ .app-shell .stock-workspace>.panel,.app-shell .movement-workspace>.panel,.app-shell .connectivity-workspace>.panel,.app-shell #unifiedReportResults>.panel{margin:0}
+ .app-shell .stats,.app-shell .dashboard-stats{gap:11px}
+ .app-shell .stat,.app-shell .dashboard-stats .stat{padding:12px;gap:8px}
+ .app-shell .analytics-grid,.app-shell .dashboard-columns,.app-shell .chat-grid{gap:12px;margin:14px 0}
+ .app-shell .analytics-grid>.panel,.app-shell .dashboard-columns>.panel{padding:15px}
+ .app-shell .fields,.app-shell .asset-fields,.app-shell #unifiedReportForm,.app-shell .sheet-movement-panel .fields,.app-shell .movement-form{gap:14px}
+ .app-shell .stock-workspace,.app-shell .movement-workspace,.app-shell .connectivity-workspace{gap:14px}
+ .app-shell .stock-sheet-panel{padding:12px}
+ .app-shell .stock-bulk-tools,.app-shell .sheet-movement-panel,.app-shell .movement-form{padding:14px}
+ .app-shell .tools button,.app-shell .panel-heading button{min-height:40px}
+}
+@media screen and (max-width:560px){
+ .app-shell .sheet-movement-panel .fields,.app-shell .movement-form,.app-shell .movement-filters{grid-template-columns:1fr}
+ .app-shell .sheet-movement-panel .fields>.wide.tools>button,.app-shell .movement-form>.wide>button{width:100%}
+ .app-shell .stock-bulk-tools label{max-width:none;flex-basis:100%}
+ .app-shell .sheet-pending-move .tools{width:100%}
+}
