@@ -1045,3 +1045,6 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell .metrics-panel>.dashboard-stats .stat{min-height:88px;padding:13px}
  .app-shell .metrics-panel>.metrics-actions,.app-shell .panel>.stats+.tools,.app-shell .panel>.dashboard-stats+.tools{margin-top:20px;padding-top:14px}
 }
+
+.app-shell .inventory-loading{min-height:140px;display:flex;flex-direction:column;justify-content:center}
+.app-shell #legacyAssetContent>p{margin:14px 0 0}
