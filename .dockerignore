@@ -3,3 +3,11 @@ dist
 .git
 .env*
 *.sql
+
+sigst-export.*/
+**/sigst-export.*/
+*.dump
+*.backup
+*.csv
+*.log
+*.pgpass

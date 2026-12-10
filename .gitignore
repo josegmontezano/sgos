@@ -2,3 +2,12 @@
 .env
 node_modules/
 dist/
+
+.env*
+!.env.sigst.example
+sigst-export.*/
+*.dump
+*.csv
+*.backup
+*.log
+*.pgpass

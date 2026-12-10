@@ -8,6 +8,7 @@ umask 077
 [ "${PGDATABASE:-}" = sgos ] || { echo 'Origem deve ser a base sgos do SIGST.' >&2; exit 1; }
 case "$PGHOST" in *.neon.tech) ;; *) echo 'Origem não é Neon.' >&2; exit 1;; esac
 export PGSSLMODE=verify-full
+export PGSSLROOTCERT="${PGSSLROOTCERT:-system}"
 [ "${SIGST_SOURCE_CONFIRMED:-}" = YES ] || { echo 'Confirme a origem SIGST e use clone ou janela sem gravações.' >&2; exit 1; }
 dir=$(mktemp -d "$PWD/sigst-export.XXXXXXXX")
 check=$(psql -XAtq -v ON_ERROR_STOP=1 -c "select current_database()='sgos' and to_regclass('public.stock_items') is not null and to_regclass('public.profiles') is not null and to_regclass('private.stock_movements') is not null and to_regclass('neon_auth.user') is not null")
