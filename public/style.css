@@ -1001,3 +1001,47 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell .stock-bulk-tools label{max-width:none;flex-basis:100%}
  .app-shell .sheet-pending-move .tools{width:100%}
 }
+
+/* 2.0.35 — separar blocos consecutivos, além do espaçamento interno. */
+@media screen{
+ .app-shell .panel>.stats+.tools,
+ .app-shell .panel>.dashboard-stats+.tools,
+ .app-shell .panel>.stats+form,
+ .app-shell .panel>.stats+.fields,
+ .app-shell .panel>.stats+.table-scroll,
+ .app-shell .panel>.details+.tools,
+ .app-shell .panel>.fields+.tools,
+ .app-shell .panel>form+.tools,
+ .app-shell .panel>.table-scroll+.tools,
+ .app-shell .panel>.tools+.stats,
+ .app-shell .panel>.tools+.fields{
+   margin-top:24px;
+ }
+ .app-shell .panel>.stats+.tools,.app-shell .panel>.dashboard-stats+.tools,.app-shell .panel>.metrics-actions{
+   padding-top:16px;
+   border-top:1px solid #dce5ef;
+   gap:14px;
+   row-gap:12px;
+ }
+ .app-shell .metrics-panel{padding:24px}
+ .app-shell .metrics-panel>.panel-heading{padding-bottom:18px;margin-bottom:20px}
+ .app-shell .metrics-panel>p{margin:0 0 20px;line-height:1.6}
+ .app-shell .metrics-panel>.dashboard-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px;margin:0}
+ .app-shell .metrics-panel>.dashboard-stats .stat{min-height:102px;padding:17px 16px;align-items:flex-start}
+ .app-shell .metrics-panel>.metrics-actions{margin-top:24px;padding-top:16px}
+ .app-shell .metrics-actions button{min-height:40px;padding:10px 15px}
+ .app-shell .panel>.tools+.table-scroll,.app-shell .panel>.tools+div:has(>.table-scroll){margin-top:18px}
+ .app-shell .panel>.tools+.tools{margin-top:16px}
+ .app-shell .panel>.fields+.table-scroll,.app-shell .panel>form+.table-scroll{margin-top:20px}
+ .app-shell .panel>.stats+h2,.app-shell .panel>.stats+h3,.app-shell .panel>.details+h3{margin-top:24px}
+ .app-shell .sheet-movement-panel .fields>.wide.tools,.app-shell .movement-form>.wide{margin-top:10px;padding-top:18px}
+ .app-shell .stock-sheet-toolbar>.stock-bulk-tools{margin-top:8px}
+ .app-shell .stock-category-tabs+.stock-category-content{margin-top:12px}
+ .app-shell .panel>.tools+.notice-item,.app-shell .panel>.tools+.handoff-record{margin-top:18px}
+}
+@media screen and (max-width:800px){
+ .app-shell .metrics-panel{padding:18px}
+ .app-shell .metrics-panel>.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .app-shell .metrics-panel>.dashboard-stats .stat{min-height:88px;padding:13px}
+ .app-shell .metrics-panel>.metrics-actions,.app-shell .panel>.stats+.tools,.app-shell .panel>.dashboard-stats+.tools{margin-top:20px;padding-top:14px}
+}
