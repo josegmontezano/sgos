@@ -1,16 +1,19 @@
 {
   "name": "sgos",
-  "version": "2.0.28",
+  "version": "2.0.41",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "start": "node server-hostinger.mjs",
+    "check:hostinger": "node --check server-hostinger.mjs && node --check api/local-auth.js && node --check api/send-completion.js"
   },
   "dependencies": {
-    "@neon/auth": "0.8.2",
     "postgres": "3.4.7",
     "qrcode": "1.5.4",
-    "jspdf": "4.2.1"
+    "jspdf": "4.2.1",
+    "better-auth": "1.7.27",
+    "pg": "8.16.3"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

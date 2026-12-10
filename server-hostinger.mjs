@@ -2,7 +2,7 @@ import {createServer} from 'node:http';
 import {createReadStream} from 'node:fs';
 import {stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
-import auth from './api/auth-proxy.js';
+import auth,{ready} from './api/local-auth.js';
 import completion from './api/send-completion.js';
 const dir=resolve('dist'), origin=new URL(process.env.SIGST_PUBLIC_ORIGIN||'https://sigst.vercel.app');
 if(origin.protocol!=='https:'||origin.origin!==process.env.SIGST_PUBLIC_ORIGIN)throw Error('Configure SIGST_PUBLIC_ORIGIN como URL HTTPS sem barra final.');
@@ -14,7 +14,20 @@ const server=createServer(async(req,res)=>{
  try{
  const u=new URL(req.url,'http://localhost');
  if(u.pathname==='/healthz'&&req.method==='GET')return respond(res,200,{service:'SIGST',status:'ok'});
+ if(u.pathname==='/readyz'&&req.method==='GET'){const ok=await ready();return respond(res,ok?200:503,{service:'SIGST',database:ok?'ready':'pending'})}
  if(String(req.headers.host||'').toLowerCase()!==origin.host)return respond(res,403,{message:'Endereço não autorizado.'});
+ if(u.pathname.startsWith('/rest/v1/')){
+  if(!await ready())return respond(res,503,{message:'Banco SIGST ainda não homologado.'});
+  if(!['GET','POST','PATCH','DELETE','HEAD'].includes(req.method))return respond(res,405,{message:'Método não permitido.'});
+  if(req.headers.origin&&req.headers.origin!==origin.origin)return respond(res,403,{message:'Origem não autorizada.'});
+  const suffix=u.pathname.slice('/rest/v1/'.length);
+  if(!/^(?:rpc\/)?[a-zA-Z_][a-zA-Z0-9_]*$/.test(suffix))return respond(res,404,{message:'Recurso indisponível.'});
+  const bearer=String(req.headers.authorization||'');if(!/^Bearer [A-Za-z0-9_.-]+$/.test(bearer))return respond(res,401,{message:'Autenticação necessária.'});
+  const headers={Authorization:bearer,Accept:'application/json'};for(const k of ['prefer','range','range-unit','content-type'])if(req.headers[k])headers[k]=req.headers[k];
+  let body;if(['POST','PATCH','DELETE'].includes(req.method)){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>2097152)return respond(res,413,{message:'Requisição muito grande.'});chunks.push(chunk)}if(size)body=Buffer.concat(chunks)}
+  const result=await fetch('http://rest:3000/'+suffix+u.search,{method:req.method,headers,body,redirect:'error',signal:AbortSignal.timeout(45000)});
+  res.statusCode=result.status;for(const k of ['content-type','content-range','range-unit','preference-applied'])if(result.headers.has(k))res.setHeader(k,result.headers.get(k));return res.end(Buffer.from(await result.arrayBuffer()));
+ }
  if(u.pathname.startsWith('/api/')){
   const route=u.pathname.startsWith('/api/auth/')?u.pathname.slice('/api/auth/'.length):null;
   const handler=route?auth:u.pathname==='/api/send-completion'?completion:null;
