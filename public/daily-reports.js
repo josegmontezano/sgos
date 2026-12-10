@@ -39,7 +39,7 @@ export async function makeDailyReportPdf(data,meta){
  function paragraph(text,size=9){doc.setFont('helvetica','normal');doc.setFontSize(size);const lines=doc.splitTextToSize(safeText(text),usable);need(lines.length*4.5+2);doc.setTextColor(...gray);doc.text(lines,M,y);y+=lines.length*4.5+3}
  function title(text){need(14);tx(text,M,y,12,blue,true);y+=7}
  function table(headers,rows,widths,section){
-  title(section);if(!rows.length){paragraph('Nenhum registro no recorte selecionado.');return}
+  need(28);title(section);if(!rows.length){paragraph('Nenhum registro no recorte selecionado.');return}
   const head=()=>{doc.setFont('helvetica','bold');doc.setFontSize(8);let x=M;let lines=headers.map((h,i)=>doc.splitTextToSize(safeText(h),widths[i]-4));let height=Math.max(9,Math.max(...lines.map(l=>l.length))*3.8+4);need(height);doc.setFillColor(...blue);doc.rect(M,y,usable,height,'F');doc.setTextColor(255,255,255);for(let i=0;i<headers.length;i++){doc.text(lines[i],x+2,y+4);x+=widths[i]}y+=height};
   head();
   rows.forEach((row,idx)=>{doc.setFont('helvetica','normal');doc.setFontSize(8);let lines=row.map((v,i)=>String(v??'-').split('\n').flatMap(s=>doc.splitTextToSize(safeText(s),widths[i]-4)));let rh=Math.max(8,Math.max(...lines.map(l=>l.length))*3.8+4);if(y+rh>H-16){next();tx(section+' (continuação)',M,y,11,blue,true);y+=7;head()}doc.setFillColor(...(idx%2===0?paper:[255,255,255]));doc.rect(M,y,usable,rh,'F');doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(34,46,60);let x=M;lines.forEach((l,i)=>{doc.text(l,x+2,y+4);x+=widths[i]});doc.setDrawColor(219,227,237);doc.line(M,y+rh,W-M,y+rh);y+=rh});y+=7

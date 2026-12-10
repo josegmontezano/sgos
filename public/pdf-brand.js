@@ -22,7 +22,7 @@ export async function createPdfBrand(doc,{title,subtitle='',issuedAt,margin=12})
  return {header,finish,W,H,M,usable,tx};
 }
 export async function printInstitutional(title,context=''){
- const prev=document.title,meta=document.querySelector('.report-brand .print-context');
+ const prev=document.title,meta=document.querySelector('.report-brand .print-context');const stamp=document.querySelector('.report-brand .print-issued');if(stamp){const scope=stamp.textContent.split(' · ').slice(1).join(' · ');stamp.textContent='Emissão: '+emission(Date.now())+(scope?' · '+scope:'')}
  if(meta)meta.textContent=context;
  if(title)document.title=title;
  const logos=[...document.querySelectorAll('.report-brand img,.print-heading img')];
