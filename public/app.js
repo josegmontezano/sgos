@@ -10,7 +10,7 @@ import {makeOperations} from './operations.js';
 import {makeInternetMonitor} from './internet-monitor.js';
 import {createAuthClient} from 'better-auth/client';
 import {emailOTPClient} from 'better-auth/client/plugins';
-import {NEON_DATA_URL} from './config.js';
+import {DATA_API_URL} from './config.js';
 const authClient=createAuthClient({baseURL:window.location.origin,basePath:'/api/auth',plugins:[emailOTPClient()]});
 const $=id=>document.getElementById(id), root=$('app');
 const brandLogo='<img class="municipal-logo" src="/logo-sjm-transparente.svg" alt="Prefeitura de São João de Meriti — Rumo a uma nova história" width="320" height="123">';
@@ -111,7 +111,7 @@ async function request(path,{method='GET',body,prefer}={}){
  const call=async(jwt)=>{
   if(gen!==credentialGeneration||session?.user?.id!==uid)throw Error('Sessão alterada.');
   const headers={Authorization:'Bearer '+jwt,'Content-Type':'application/json'};if(prefer)headers.Prefer=prefer;
-  return fetch(NEON_DATA_URL+path.replace(/^\/rest\/v1/,''),{method,headers,cache:'no-store',...(body!==undefined?{body:JSON.stringify(body)}:{})})
+  return fetch(DATA_API_URL+path.replace(/^\/rest\/v1/,''),{method,headers,cache:'no-store',...(body!==undefined?{body:JSON.stringify(body)}:{})})
  };
  const jwt=await getApiToken();let r=await call(jwt);
  if(r.status===401&&method==='GET'&&session?.user?.id===uid&&gen===credentialGeneration){if(apiCredential?.jwt===jwt)apiCredential=null;r=await call(await getApiToken())}

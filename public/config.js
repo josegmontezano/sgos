@@ -1,1 +1,1 @@
-export const NEON_DATA_URL='/rest/v1';
+export const DATA_API_URL='/rest/v1';

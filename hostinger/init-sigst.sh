@@ -41,9 +41,12 @@ CREATE TABLE neon_auth.verification(
 );
 CREATE INDEX auth_verification_identifier ON neon_auth.verification(identifier);
 CREATE TABLE neon_auth."rateLimit"(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),key text UNIQUE NOT NULL,count integer NOT NULL,"lastRequest" bigint NOT NULL);
+CREATE TABLE neon_auth.migration_state(id integer PRIMARY KEY CHECK(id=1),ready boolean NOT NULL DEFAULT false,verified_at timestamptz);
+INSERT INTO neon_auth.migration_state(id,ready) VALUES(1,false);
 REVOKE ALL ON SCHEMA neon_auth FROM PUBLIC,anonymous,authenticated,authenticator,ctis_mail_worker;
 GRANT USAGE ON SCHEMA neon_auth TO sigst_auth_service;
 GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA neon_auth TO sigst_auth_service;
+REVOKE INSERT,UPDATE,DELETE ON neon_auth.migration_state FROM sigst_auth_service;
 -- Read-only readiness probe through catalogs does not grant access to the business tables.
 RESET ROLE;
 SQL

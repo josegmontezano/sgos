@@ -16,3 +16,10 @@ PostgreSQL 18 (mesma versão principal da origem), volume nomeado do projeto sig
 
 ## Estado
 Configuração de aplicação e infraestrutura versionada. Nenhum VPS, volume, domínio, dado ou banco real foi alterado por esta branch. Migração de dados, build e homologação dependem da conexão autorizada ao VPS, acesso de exportação SIGST e domínio. Não declare os sistemas funcionais antes dos testes.
+
+## Scripts automatizados (somente SIGST)
+- hostinger/create-env.sh cria segredos exclusivos, sem sobrescrever configuração existente.
+- hostinger/export-sigst.sh exporta public/private e contas de e-mail/senha, com manifesto de contagens e checksums. Requer pg_dump/psql 18 no ambiente autorizado, PGHOST/PGDATABASE=sgos/PGUSER/PGPASSFILE e SIGST_SOURCE_CONFIRMED=YES. O clone ou janela de gravações suspensas é necessário para consistência entre as exportações.
+- hostinger/restore-sigst.sh exige SIGST_RESTORE_CONFIRMED=YES, destino vazio, app/rest parados e cliente pg_restore 18. Restaura apenas no contêiner db do projeto sigst, em transação. Não apaga dados. Compara contagens e checa isolamento antes de marcar a base pronta para homologação. Em caso de falha, preserve a origem, investigue o log protegido e use outro volume novo; nunca limpe a base Lombardi.
+- Depois execute docker compose --env-file .env.sigst -f compose.sigst.yaml -p sigst up -d --build. O marcador não é aprovação de produção: valide login, RLS, estoque, OS e e-mail antes do corte.
+- O proxy da aplicação verifica a sessão local em cada chamada REST, além do JWT assinado, e não aceita tokens de outros sistemas. O esquema neon_auth é mantido apenas como nome de compatibilidade SQL, sem serviço Neon remoto.

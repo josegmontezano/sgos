@@ -3,7 +3,7 @@ import {emailOTP,admin} from 'better-auth/plugins';
 import {fromNodeHeaders} from 'better-auth/node';
 import pg from 'pg';
 import postgres from 'postgres';
-import {createHmac} from 'node:crypto';
+import {createHmac,timingSafeEqual} from 'node:crypto';
 const origin=process.env.SIGST_PUBLIC_ORIGIN;
 const secret=process.env.SIGST_JWT_SECRET;
 if(!origin||new URL(origin).origin!==origin||!origin.startsWith('https://')||!secret||secret.length<48||!process.env.BETTER_AUTH_SECRET||process.env.BETTER_AUTH_SECRET.length<48||!process.env.SIGST_AUTH_DATABASE_URL)throw Error('Configuração de autenticação local incompleta.');
@@ -29,8 +29,16 @@ export function issueToken(user){
  const iat=Math.floor(Date.now()/1000),header=Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url'),payload=Buffer.from(JSON.stringify({sub:user.id,role:'authenticated',iat,exp:iat+90})).toString('base64url'),value=header+'.'+payload;
  return value+'.'+createHmac('sha256',secret).update(value).digest('base64url');
 }
+export function tokenMatches(token,user){
+ try{
+  const parts=token.split('.');if(parts.length!==3)return false;
+  const [h,p,sig]=parts,header=JSON.parse(Buffer.from(h,'base64url')),payload=JSON.parse(Buffer.from(p,'base64url'));
+  const expected=createHmac('sha256',secret).update(h+'.'+p).digest(),got=Buffer.from(sig,'base64url'),now=Math.floor(Date.now()/1000);
+  return got.length===expected.length&&timingSafeEqual(got,expected)&&header.alg==='HS256'&&payload.role==='authenticated'&&payload.sub===user.id&&Number.isInteger(payload.exp)&&payload.exp>now&&payload.exp<=now+100;
+ }catch{return false}
+}
 export async function ready(){
- try{const r=await pool.query("select to_regclass('public.profiles') is not null as profiles, to_regclass('public.stock_items') is not null as stock, exists(select 1 from neon_auth.\"user\") as users");return r.rows[0].profiles&&r.rows[0].stock&&r.rows[0].users}catch{return false}
+ try{const r=await pool.query("select exists(select 1 from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='profiles') as profiles, exists(select 1 from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname='stock_items') as stock, exists(select 1 from neon_auth.\"user\") as users, exists(select 1 from neon_auth.migration_state where id=1 and ready) as restored");return r.rows[0].profiles&&r.rows[0].stock&&r.rows[0].users&&r.rows[0].restored}catch{return false}
 }
 async function audit(route,status,uid){
  if(!['sign-in/email','sign-out'].includes(route)||!process.env.CTIS_MAIL_DATABASE_URL)return;

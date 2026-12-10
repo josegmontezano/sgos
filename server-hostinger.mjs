@@ -2,11 +2,11 @@ import {createServer} from 'node:http';
 import {createReadStream} from 'node:fs';
 import {stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
-import auth,{ready} from './api/local-auth.js';
+import auth,{ready,identity,tokenMatches} from './api/local-auth.js';
 import completion from './api/send-completion.js';
 const dir=resolve('dist'), origin=new URL(process.env.SIGST_PUBLIC_ORIGIN||'https://sigst.vercel.app');
 if(origin.protocol!=='https:'||origin.origin!==process.env.SIGST_PUBLIC_ORIGIN)throw Error('Configure SIGST_PUBLIC_ORIGIN como URL HTTPS sem barra final.');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.avif':'image/avif','.png':'image/png','.ico':'image/x-icon','.webmanifest':'application/manifest+json'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.avif':'image/avif','.png':'image/png','.ico':'image/x-icon','.webmanifest':'application/manifest+json','.jpg':'image/jpeg','.jpeg':'image/jpeg','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
 function respond(res,n,body){res.statusCode=n;res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(body))}
 const server=createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');
@@ -23,6 +23,8 @@ const server=createServer(async(req,res)=>{
   const suffix=u.pathname.slice('/rest/v1/'.length);
   if(!/^(?:rpc\/)?[a-zA-Z_][a-zA-Z0-9_]*$/.test(suffix))return respond(res,404,{message:'Recurso indisponível.'});
   const bearer=String(req.headers.authorization||'');if(!/^Bearer [A-Za-z0-9_.-]+$/.test(bearer))return respond(res,401,{message:'Autenticação necessária.'});
+  if(req.headers['sec-fetch-site']==='cross-site')return respond(res,403,{message:'Origem não autorizada.'});
+  const user=await identity(req);if(!user||!tokenMatches(bearer.slice(7),user))return respond(res,401,{message:'Sessão inválida.'});
   const headers={Authorization:bearer,Accept:'application/json'};for(const k of ['prefer','range','range-unit','content-type'])if(req.headers[k])headers[k]=req.headers[k];
   let body;if(['POST','PATCH','DELETE'].includes(req.method)){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>2097152)return respond(res,413,{message:'Requisição muito grande.'});chunks.push(chunk)}if(size)body=Buffer.concat(chunks)}
   const result=await fetch('http://rest:3000/'+suffix+u.search,{method:req.method,headers,body,redirect:'error',signal:AbortSignal.timeout(45000)});
@@ -33,7 +35,7 @@ const server=createServer(async(req,res)=>{
   const handler=route?auth:u.pathname==='/api/send-completion'?completion:null;
   if(!handler)return respond(res,404,{message:'Rota não encontrada.'});
   if(!['GET','POST'].includes(req.method))return respond(res,405,{message:'Método não permitido.'});
-  if(req.method==='POST'){if(!String(req.headers['content-type']||'').startsWith('application/json'))return respond(res,415,{message:'Formato não permitido.'});let len=0;const chunks=[];for await(const chunk of req){len+=chunk.length;if(len>262144){respond(res,413,{message:'Requisição muito grande.'});return}chunks.push(chunk)}try{req.body=JSON.parse(Buffer.concat(chunks).toString()||'{}')}catch{return respond(res,400,{message:'JSON inválido.'})}}
+  if(req.method==='POST'){if(route!=='sign-out'&&!String(req.headers['content-type']||'').startsWith('application/json'))return respond(res,415,{message:'Formato não permitido.'});let len=0;const chunks=[];for await(const chunk of req){len+=chunk.length;if(len>262144){respond(res,413,{message:'Requisição muito grande.'});return}chunks.push(chunk)}try{req.body=JSON.parse(Buffer.concat(chunks).toString()||'{}')}catch{return respond(res,400,{message:'JSON inválido.'})}}
   req.query={route};res.status=n=>{res.statusCode=n;return res};res.json=v=>{respond(res,res.statusCode,v);return res};res.send=v=>{res.end(v);return res};await handler(req,res);return;
  }
  if(!['GET','HEAD'].includes(req.method))return respond(res,405,{message:'Método não permitido.'});
