@@ -3,6 +3,7 @@ import {makeChat} from './chat.js';
 import {makeDailyReports} from './daily-reports.js';
 import {wireInstall} from './pwa.js';
 import {makeTechnology} from './technology.js';
+import {makeStockMovements} from './stock-movements.js';
 import {makeManagement} from './management.js';
 import {makeOperations} from './operations.js';
 import {makeInternetMonitor} from './internet-monitor.js';
@@ -460,7 +461,7 @@ async function team(){
  f.onsubmit=async ev=>{ev.preventDefault();await persistAccess(ev.submitter,approval.value)};
  });
 }
-async function render(){const o=orders.find(x=>x.id===selected);if(o)return detail(o);selected=null;if(page==='home')return dashboard();if(page==='internet')return internet.page();if(page==='new')return newOrder();if(page==='team')return team();if(page==='services')return serviceCatalog();if(page==='notices')return noticeCenter();if(page==='audit'||page==='readings'){auditMode=page==='readings'?'notices':'logs';return auditCenter()}if(page==='mydata')return myRegistrationPage();if(page==='alerts')return ops.operationalCenter();if(page==='executive')return management.executive();if(page==='settings')return management.settings('catalog');if(page==='sla')return management.settings('sla');if(page==='inventory')return technology.inventory();if(page==='incidents')return technology.incidents();if(page==='knowledge')return technology.knowledge();if(['daily','monthly','reports'].includes(page))return dailyReports.page(page);if(page==='ratings')return management.ratings();if(page==='chat')return chat.page();return listing()}
+async function render(){const o=orders.find(x=>x.id===selected);if(o)return detail(o);selected=null;if(page==='home')return dashboard();if(page==='internet')return internet.page();if(page==='new')return newOrder();if(page==='team')return team();if(page==='services')return serviceCatalog();if(page==='notices')return noticeCenter();if(page==='audit'||page==='readings'){auditMode=page==='readings'?'notices':'logs';return auditCenter()}if(page==='mydata')return myRegistrationPage();if(page==='alerts')return ops.operationalCenter();if(page==='executive')return management.executive();if(page==='settings')return management.settings('catalog');if(page==='sla')return management.settings('sla');if(page==='inventory')return technology.inventory();if(page==='stock-movements')return stockMovements.page();if(page==='incidents')return technology.incidents();if(page==='knowledge')return technology.knowledge();if(['daily','monthly','reports'].includes(page))return dailyReports.page(page);if(page==='ratings')return management.ratings();if(page==='chat')return chat.page();return listing()}
 async function initialize(registration=null){
  if(!session)return login();
  try{
@@ -483,6 +484,7 @@ async function startup(){startupChecking=true;login();try{await restoreSession()
 const ops=makeOperations({$,e,fmt,opts,request,notify,refreshOrder:refreshHandoffOrder,renderShell:shell,admin,profile:()=>profile,priorities,sectors,catalog,serviceMeta,allRows:allNoticeRows,auditTable,downloadCsv:downloadAuditCsv});
 const internet=makeInternetMonitor({$,e,ops,profile:()=>profile,shell,notify,auditTable,downloadCsv:downloadAuditCsv,isPage:()=>page==='internet'&&!selected});
 const management=makeManagement({$,e,opts,request,notify,shell,admin,ops,priorities,sectors,auditTable,downloadCsv:downloadAuditCsv});
+const stockMovements=makeStockMovements({$,e,fmt,ops,profile:()=>profile,shell,notify,downloadCsv:downloadAuditCsv,auditTable,isPage:()=>page==='stock-movements'&&!selected});
 const technology=makeTechnology({$,e,fmt,opts,request,notify,shell,admin,profile:()=>profile,ops,loadUnits,unitOptions,allRows:allNoticeRows,auditTable,downloadCsv:downloadAuditCsv,refreshOrder:refreshHandoffOrder});
 const dailyReports=makeDailyReports({$,e,opts,ops,profile:()=>profile,admin,loadUnits,visibleSectors,notify,shell,auditTable,scopeText,request,protocol,codeOf,systemOf,searchMatch,late});
 const chat=makeChat({$,e,fmt,ops,profile:()=>profile,shell,notify,request,isChatPage:()=>page==='chat'&&!selected});

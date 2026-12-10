@@ -23,17 +23,17 @@ export function navigationModel(p){
  const services=module('services',admin?'Gestão de serviços':'Catálogo de serviços',admin?[tab('services','Catálogo'),tab('settings','Configuração do catálogo'),tab('sla','Prazos de atendimento (SLA)')]:[]);
  if(admin)return [
  group('Gestão municipal',[overview,orders,reports]),
- group('Comunicação e patrimônio',[communication,module('chat','Chat interno'),module('inventory','Inventários de TI e Dados')]),
+ group('Comunicação e patrimônio',[communication,module('chat','Chat interno'),module('inventory','Inventários de TI e Dados',[tab('inventory','Planilha de estoque'),tab('stock-movements','Movimentações e termos')])]),
  group('Administração',[module('team','Controle de acessos'),services,module('audit','Auditoria')]),
  group('Apoio',[module('knowledge','Manuais')])
  ];
  if(staff)return [
  group(ti?'Operação de TI':'Operação de Dados',[overview,orders,communication,module('chat','Chat interno')]),
- group('Gestão do setor',[module('inventory',ti?'Inventário de TI':'Inventário de Dados e consulta TI'),reports,module('team','Minha equipe')]),
+ group('Gestão do setor',[module('inventory',ti?'Inventário de TI':'Inventário de Dados',[tab('inventory','Planilha de estoque'),tab('stock-movements','Movimentações e termos')]),reports,module('team','Minha equipe')]),
  group('Apoio',[services,module('knowledge','Manuais'),module('mydata','Meus dados')])
  ];
  return [
- group('Minha unidade',[overview,orders,communication,module('chat','Chat interno'),reports]),
+ group('Minha unidade',[overview,orders,communication,module('chat','Chat interno'),module('stock-movements','Inventário da unidade'),reports]),
  group('Apoio',[services,module('knowledge','Manuais'),module('mydata','Meus dados')])
  ];
 }
