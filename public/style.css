@@ -491,7 +491,7 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell .stock-sheet-toolbar .tools label{min-width:160px;max-width:340px;flex:1 1 180px}
  .app-shell .stock-sheet-toolbar select{max-width:100%}
  .app-shell .stock-sheet-scroll{max-height:65vh;min-height:130px;overflow:auto;overscroll-behavior:contain;position:relative;border:1px solid #cfd9e5;border-radius:8px;margin-top:0}
- .app-shell .stock-sheet-table{border-collapse:separate;border-spacing:0;min-width:2620px;width:max-content;table-layout:auto}
+ .app-shell .stock-sheet-table{border-collapse:separate;border-spacing:0;min-width:1440px;width:max-content;table-layout:auto}
  .app-shell .stock-sheet-table th,.app-shell .stock-sheet-table td{border-right:1px solid #dce5ef;border-bottom:1px solid #dce5ef;padding:0;vertical-align:middle}
  .app-shell .stock-sheet-table th{position:sticky;top:0;z-index:3;background:#eaf1fb;color:#08266b;padding:10px 9px;font-size:12px}
  .app-shell .stock-sheet-table td{background:#fff;font-size:12px;line-height:1.35}
@@ -499,19 +499,20 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell .stock-sheet-table .sheet-check{position:sticky;left:0;width:38px;min-width:38px;max-width:38px;text-align:center;z-index:2}
  .app-shell .stock-sheet-table .sheet-code{position:sticky;left:38px;min-width:112px;width:112px;max-width:112px;padding:8px;z-index:2;white-space:nowrap;box-shadow:3px 0 5px #08266b08}
  .app-shell .stock-sheet-table thead .sheet-check,.app-shell .stock-sheet-table thead .sheet-code{z-index:5}
- .app-shell .stock-sheet-table .stock-sheet-cell{min-width:140px}
- .app-shell .stock-sheet-table .stock-sheet-readonly{padding:8px;min-width:145px}
- .app-shell .stock-sheet-table .stock-sheet-cell input,.app-shell .stock-sheet-table .stock-sheet-cell select{display:block;width:100%;min-width:130px;min-height:37px;border:1px solid transparent;border-radius:0;background:transparent;padding:8px;color:#243851;font-size:12px;box-shadow:none;margin:0}
+ .app-shell .stock-sheet-table .stock-sheet-cell{min-width:120px}
+ .app-shell .stock-sheet-table .stock-sheet-readonly{padding:8px;min-width:120px}
+ .app-shell .stock-sheet-table .stock-sheet-pending{display:block;color:#8a5100;font-size:10px;margin-top:4px;white-space:normal}
+ .app-shell .stock-sheet-table .stock-sheet-cell input,.app-shell .stock-sheet-table .stock-sheet-cell select{display:block;width:100%;min-width:110px;min-height:37px;border:1px solid transparent;border-radius:0;background:transparent;padding:8px;color:#243851;font-size:12px;box-shadow:none;margin:0}
  .app-shell .stock-sheet-table .stock-sheet-cell select{padding-right:22px}
  .app-shell .stock-sheet-table .stock-sheet-cell input:focus,.app-shell .stock-sheet-table .stock-sheet-cell select:focus{outline:2px solid #087443;outline-offset:-2px;background:#fff}
  .app-shell .stock-sheet-table .stock-sheet-cell.is-dirty{background:#fff2ca!important}
  .app-shell .stock-sheet-table .is-dirty-row .sheet-code{border-left:3px solid #d39a00}
- .app-shell .stock-sheet-table .sheet-col-origin{min-width:185px}
- .app-shell .stock-sheet-table .sheet-col-category{min-width:200px}
- .app-shell .stock-sheet-table .sheet-col-destination_cnes{min-width:300px}
+ .app-shell .stock-sheet-table .sheet-col-origin{min-width:160px}
+ .app-shell .stock-sheet-table .sheet-col-category{min-width:165px}
+ .app-shell .stock-sheet-table .sheet-col-destination_cnes{min-width:230px}
  .app-shell .stock-sheet-table .sheet-col-destination{min-width:245px}
- .app-shell .stock-sheet-table .sheet-col-status{min-width:170px}
- .app-shell .stock-sheet-table .sheet-col-model,.app-shell .stock-sheet-table .sheet-col-recipient{min-width:195px}
+ .app-shell .stock-sheet-table .sheet-col-status{min-width:125px}
+ .app-shell .stock-sheet-table .sheet-col-model{min-width:160px}
  .app-shell .stock-sheet-table .sheet-row-actions{flex-wrap:nowrap;gap:6px;padding:5px;min-width:170px}
  .app-shell .stock-sheet-table .sheet-row-actions button{font-size:11px;padding:6px 8px;white-space:nowrap}
  .app-shell #stockPager{align-items:center;gap:10px}
