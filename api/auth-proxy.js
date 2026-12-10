@@ -10,6 +10,8 @@ async function recordAuth(route,status,content){
 }
 const BASE='https://ep-lucky-lake-b6fhroyi.neonauth.c-2.sa-east-1.aws.neon.tech/sgos/auth';
 const allowedOrigins=new Set(['https://sigst.vercel.app','https://sgos-eta.vercel.app','https://sgos-josegmontezano.vercel.app']);
+
+if(process.env.SIGST_PUBLIC_ORIGIN){const u=new URL(process.env.SIGST_PUBLIC_ORIGIN);if(u.protocol!=='https:'||u.origin!==process.env.SIGST_PUBLIC_ORIGIN)throw Error('SIGST_PUBLIC_ORIGIN deve ser uma origem HTTPS exata, sem barra final');allowedOrigins.add(u.origin)}
 const routes=new Map([
  ['get-session','GET'],['token','GET'],['sign-in/email','POST'],['sign-up/email','POST'],
  ['sign-out','POST'],['email-otp/request-password-reset','POST'],['email-otp/reset-password','POST'],

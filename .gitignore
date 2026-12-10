@@ -1,0 +1,4 @@
+.env.sigst
+.env
+node_modules/
+dist/
