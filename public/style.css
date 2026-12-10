@@ -869,3 +869,19 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell .chat-compose{flex-wrap:wrap}
  .app-shell .chat-compose textarea{flex:1 1 180px}
 }
+
+@media screen{
+ .app-shell .sheet-movement-panel{border:1px solid #c5d7ec;border-left:3px solid #087443;border-radius:8px;background:#f7fafc;padding:12px;margin:4px 0 6px;min-width:0}
+ .app-shell .sheet-movement-panel [hidden]{display:none!important}
+ .app-shell .sheet-movement-panel .panel-heading{margin:0 0 10px;padding-bottom:8px}
+ .app-shell .sheet-movement-panel h3{margin:0;font-size:15px}
+ .app-shell .sheet-movement-panel .fields{gap:9px}
+ .app-shell .sheet-movement-panel textarea{min-height:55px}
+ .app-shell .sheet-movement-panel [data-hint]{flex:1 1 220px;line-height:1.4}
+ .app-shell .sheet-pending-move{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#fff;border:1px solid #dce5ef;padding:10px;margin-top:8px;border-radius:7px}
+ .app-shell .sheet-pending-move p{font-size:12px;margin:3px 0}
+ .app-shell .stock-sheet-table .sheet-move-cell .sheet-inline-move{display:inline-flex;align-items:center;justify-content:space-between;gap:4px;text-align:left;white-space:normal;overflow-wrap:anywhere;width:100%;padding:5px 6px;font-size:11px;line-height:1.4;background:#eef4fc!important;color:#08266b!important;border:1px solid #d2e0f0;border-radius:5px;font-weight:650;box-shadow:none}
+ .app-shell .stock-sheet-table .sheet-move-cell .sheet-inline-move:hover{background:#dce9fa!important}
+ .app-shell .sheet-move-cell small{font-size:10px;line-height:1.35;color:#52657c;margin-top:4px}
+ .app-shell .sheet-movement-help{font-size:11px;margin:0}
+}
