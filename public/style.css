@@ -567,3 +567,169 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell .stock-category-content{min-width:0}
 }
 @media screen and (max-width:480px){.app-shell .stock-category-buttons{gap:5px}.app-shell button.stock-category-button{min-height:32px;padding:6px 9px}}
+
+/* SIGST 2.0.30 — layout operacional: ritmo único, conteúdo compacto e tabelas contidas. */
+@media screen{
+ .app-shell{--space-panel:16px;--space-grid:12px;--space-field:12px;--space-inline:10px}
+ .app-shell main,.app-shell .workspace,.app-shell .panel,.app-shell .stock-workspace,.app-shell .movement-workspace{min-width:0;max-width:100%}
+ .app-shell .workspace{padding:16px clamp(12px,1.5vw,24px) 24px;max-width:1900px}
+ .app-shell .workspace-title{padding:12px 16px;margin:0 0 14px}
+ .app-shell .workspace-title h1{font-size:clamp(21px,2vw,27px);line-height:1.25}
+ .app-shell .workspace-title .eyebrow{margin-bottom:3px;line-height:1.3}
+ .app-shell .panel,.app-shell .workspace>.panel,.app-shell #unifiedReportResults>.panel{padding:16px;margin:0 0 14px}
+ .app-shell .panel[hidden]{display:none!important}
+ .app-shell .panel-heading{align-items:center;gap:10px;padding-bottom:10px;margin-bottom:12px}
+ .app-shell .panel-heading>div{min-width:0}
+ .app-shell .panel-heading h2,.app-shell .panel>h2{font-size:17px;line-height:1.3}
+ .app-shell .panel-heading p{margin:4px 0 0;line-height:1.45}
+ .app-shell .panel>h2{margin-bottom:10px}
+ .app-shell .panel>h3{margin:12px 0 7px}
+ .app-shell .panel>p{margin:0 0 10px;line-height:1.5}
+ .app-shell .panel>p:last-child{margin-bottom:0}
+ .app-shell .stats,.app-shell .dashboard-stats{gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+ .app-shell .stat,.app-shell .dashboard-stats .stat{padding:12px;min-height:0;gap:10px;align-items:flex-start}
+ .app-shell .dashboard-stats .stat strong,.app-shell .stat strong{font-size:clamp(20px,1.8vw,26px);line-height:1.18;margin:4px 0 0;overflow-wrap:anywhere}
+ .app-shell .stat-copy span{font-size:12px;line-height:1.35}
+ .app-shell .stat-copy small{margin-top:4px}
+ .app-shell .dashboard-stats .stat-icon{width:36px;height:36px;flex-basis:36px}
+ .app-shell .dashboard-stats .stat-icon .ui-icon{width:20px;height:20px}
+ .app-shell .analytics-grid,.app-shell .dashboard-columns{gap:14px;margin:14px 0}
+ .app-shell .analytics-grid>.panel,.app-shell .dashboard-columns>.panel{padding:16px;margin:0}
+ .app-shell .chart-heading{gap:9px;margin-bottom:10px}
+ .app-shell .dashboard-intro{margin-bottom:12px;gap:10px}
+ .app-shell .dashboard-intro p{margin:0}
+ .app-shell .fields,.app-shell .details,.app-shell .asset-fields{gap:12px}
+ .app-shell .fields label{gap:5px;font-size:12px;line-height:1.4}
+ .app-shell .fields input:not([type=checkbox]):not([type=radio]),.app-shell .fields select,.app-shell .fields textarea{font-size:13px;padding:8px 10px;min-height:38px;max-width:100%}
+ .app-shell .fields textarea{min-height:78px}
+ .app-shell .fields>.wide>button:not(.secondary){min-width:0}
+ .app-shell .tools{gap:8px;row-gap:8px;min-width:0}
+ .app-shell .tools>label{min-width:0}
+ .app-shell .tools button,.app-shell .panel-heading button{min-height:34px;padding:7px 11px;font-size:12px;line-height:1.35;white-space:normal}
+ .app-shell .panel .table-scroll{margin-top:10px;max-width:100%;min-width:0;overflow-x:auto}
+ .app-shell .protocol-table th{padding:9px 10px;font-size:12px}
+ .app-shell .protocol-table td{padding:9px 10px;line-height:1.4;font-size:12px}
+ .app-shell .notice-item,.app-shell .handoff-record{padding:12px;margin:10px 0}
+ .app-shell .handoff-record>.panel-heading{margin-bottom:8px;padding-bottom:8px}
+ .app-shell .handoff-record>p{margin:5px 0 8px}
+ .app-shell .handoff-record>details{margin-top:10px}
+ .app-shell .page-footer{margin-top:18px;padding-top:12px;padding-bottom:12px;gap:8px}
+ .app-shell #notice:empty{display:none}
+ .app-shell .topbar{padding:8px 16px;gap:12px;min-height:62px}
+ .app-shell .header-actions{gap:7px}
+ .app-shell .header-municipal{padding-left:10px}
+ .app-shell .header-municipal img{max-height:42px}
+ .app-shell aside{padding:14px 12px 12px}
+ .app-shell aside::before{margin-bottom:9px}
+ .app-shell .sidebar-brand{margin:0 2px 8px;padding:0 0 8px}
+ .app-shell .nav-profile{margin:0 2px 8px;padding:7px 9px}
+ .app-shell nav.nav-groups{gap:8px;margin:0 0 12px}
+ .app-shell .nav-group{gap:2px}
+ .app-shell .nav-group+.nav-group{padding-top:8px}
+ .app-shell nav .nav-group-title{margin:0 0 4px;padding:0 8px}
+ .app-shell nav .nav-section-heading{padding:6px 8px;gap:8px;min-height:30px}
+ .app-shell nav button{padding:7px 9px;min-height:34px;font-size:12px;gap:8px}
+ .app-shell nav .nav-child{padding:6px 8px;min-height:30px;font-size:12px;line-height:1.3}
+ .app-shell .nav-submenu{margin:2px 0 4px 16px;gap:2px}
+ .app-shell .stock-workspace,.app-shell .movement-workspace{display:flex;flex-direction:column;gap:12px}
+ .app-shell .stock-workspace>.panel,.app-shell .movement-workspace>.panel{margin:0}
+ .app-shell .stock-overview .panel-heading{padding:0 0 10px;margin:0 0 10px}
+ .app-shell .stock-area-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;margin:0 0 12px}
+ .app-shell button.stock-area-card,.app-shell button.stock-area-card.is-selected{padding:9px 11px;min-height:76px;gap:4px;border-radius:8px}
+ .app-shell button.stock-area-card.is-selected{padding:8px 10px}
+ .app-shell .stock-area-card span{font-size:11px}
+ .app-shell .stock-area-card strong{font-size:22px}
+ .app-shell .stock-area-card small{font-size:10px}
+ .app-shell .stock-area-detail{padding-top:10px}
+ .app-shell .stock-area-detail>h2{font-size:15px;margin:0 0 9px}
+ .app-shell .stock-area-detail .stock-filters{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:9px}
+ .app-shell .stock-report-tools{margin:8px 0 0}
+ .app-shell .stock-dashboard-details{margin:10px 0 0;padding:9px 11px;border-radius:8px}
+ .app-shell .stock-dashboard-details>summary,.app-shell .stock-legacy-assets>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--sigst-blue)}
+ .app-shell #stockSummary>.panel{margin:12px 0 0!important}
+ .app-shell #stockSummary .stats{margin-top:12px!important}
+ .app-shell #stockSummary .analytics-grid{margin:12px 0}
+ .app-shell .stock-sheet-panel{padding:12px}
+ .app-shell .stock-sheet-panel .panel-heading{margin:0 0 10px;padding-bottom:8px}
+ .app-shell .stock-sheet-toolbar{gap:8px;margin-bottom:10px}
+ .app-shell .stock-sheet-toolbar .stock-sheet-help{font-size:11px;line-height:1.45;margin:0}
+ .app-shell .stock-bulk-tools{padding:8px 10px;background:#f6f9fd;border:1px solid #dce5ef;border-radius:8px;align-items:flex-end}
+ .app-shell .stock-bulk-tools label{max-width:240px;min-width:150px;flex:1 1 160px;font-size:11px;gap:4px}
+ .app-shell .stock-bulk-tools select{padding:6px 8px;min-height:34px;font-size:12px}
+ .app-shell .stock-bulk-tools #stockSelection{align-self:center;flex:1 1 110px;font-size:11px}
+ .app-shell .stock-category-tabs{gap:6px;margin-bottom:8px}
+ .app-shell .stock-category-buttons{gap:5px}
+ .app-shell button.stock-category-button{padding:6px 9px;min-height:31px;font-size:11px;white-space:normal}
+ .app-shell .stock-sheet-scroll{max-height:68vh;min-height:0;overflow:auto;scrollbar-gutter:stable}
+ .app-shell .stock-sheet-table{min-width:1220px;width:100%;table-layout:fixed}
+ .app-shell .stock-sheet-table th,.app-shell .stock-sheet-table td{padding:0;font-size:12px;overflow-wrap:anywhere}
+ .app-shell .stock-sheet-table th{padding:8px 6px;white-space:normal}
+ .app-shell .stock-sheet-table .sheet-check{width:34px;min-width:34px;max-width:34px}
+ .app-shell .stock-sheet-table .sheet-code{left:34px;width:100px;min-width:100px;max-width:100px;padding:6px}
+ .app-shell .stock-sheet-table th:nth-child(3){width:102px}
+ .app-shell .stock-sheet-table .sheet-col-origin{width:140px;min-width:0}
+ .app-shell .stock-sheet-table .sheet-col-category{width:135px;min-width:0}
+ .app-shell .stock-sheet-table .sheet-col-brand{width:90px;min-width:0}
+ .app-shell .stock-sheet-table .sheet-col-model{width:115px;min-width:0}
+ .app-shell .stock-sheet-table .sheet-col-serial,.app-shell .stock-sheet-table .sheet-col-patrimony{width:95px;min-width:0}
+ .app-shell .stock-sheet-table .sheet-col-status{width:105px;min-width:0}
+ .app-shell .stock-sheet-table .sheet-col-destination_cnes{width:175px;min-width:0}
+ .app-shell .stock-sheet-table th:last-child{width:95px}
+ .app-shell .stock-sheet-table .stock-sheet-cell,.app-shell .stock-sheet-table .stock-sheet-readonly{min-width:0}
+ .app-shell .stock-sheet-table .stock-sheet-readonly{padding:6px 7px;white-space:normal;line-height:1.4}
+ .app-shell .stock-sheet-table .stock-sheet-cell input,.app-shell .stock-sheet-table .stock-sheet-cell select{min-width:0;width:100%;min-height:34px;padding:6px;font-size:12px;border:1px solid transparent;border-radius:0}
+ .app-shell .stock-sheet-table .stock-sheet-cell select{padding-right:16px;text-overflow:ellipsis}
+ .app-shell .stock-sheet-table .sheet-row-actions{min-width:0;flex-direction:column;align-items:stretch;gap:3px;padding:4px}
+ .app-shell .stock-sheet-table .sheet-row-actions button{padding:4px 5px;min-height:24px;font-size:10px;white-space:normal}
+ .app-shell #stockPager{margin-top:9px;gap:7px;font-size:12px}
+ .app-shell #stockPager label{margin-left:auto}
+ .app-shell #stockPager select{min-height:32px;padding:5px 7px;font-size:12px}
+ .app-shell #stockEditor .asset-fields,.app-shell .stock-legacy-assets .asset-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .app-shell #stockEditor .fields{gap:10px}
+ .app-shell .stock-legacy-assets{padding:12px 14px}
+ .app-shell .stock-legacy-assets>.panel{margin:12px 0 0;padding:12px;box-shadow:none}
+ .app-shell .asset-search-filters{margin:0 0 9px}
+ .app-shell .movement-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .app-shell .movement-export{margin:10px 0}
+ .app-shell .movement-form{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;margin:10px 0;background:#f5f8fc;border:1px solid #dce5ef;border-radius:8px}
+ .app-shell .movement-form .movement-reason{grid-column:1/-1}
+ .app-shell .movement-form textarea{min-height:62px}
+ .app-shell .movement-table-scroll{max-height:60vh;overflow:auto;scrollbar-gutter:stable}
+ .app-shell .movement-table-scroll th{position:sticky;top:0;z-index:1}
+ .app-shell .movement-table-scroll input[type=checkbox]{width:17px;height:17px;min-height:0}
+ .app-shell #movStats{grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr))}
+}
+@media screen and (max-width:1200px){
+ .app-shell .stock-area-detail .stock-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell #stockEditor .asset-fields,.app-shell .stock-legacy-assets .asset-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .header-actions .user-card b{max-width:115px}
+}
+@media screen and (max-width:800px){
+ .app-shell .workspace{padding:11px 10px 18px}
+ .app-shell .workspace-title{padding:10px 12px;margin-bottom:11px}
+ .app-shell .panel,.app-shell .workspace>.panel,.app-shell #unifiedReportResults>.panel{padding:12px;margin-bottom:11px}
+ .app-shell .stats,.app-shell .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .app-shell .stat,.app-shell .dashboard-stats .stat{padding:10px;gap:7px}
+ .app-shell .dashboard-stats .stat strong,.app-shell .stat strong{font-size:22px}
+ .app-shell .analytics-grid,.app-shell .dashboard-columns{grid-template-columns:1fr;gap:10px;margin:10px 0}
+ .app-shell .analytics-grid>.panel,.app-shell .dashboard-columns>.panel{padding:12px}
+ .app-shell .topbar{padding:7px 10px;gap:7px}
+ .app-shell .header-municipal{padding-left:8px}
+ .app-shell .topbar .icon-button{min-height:36px;min-width:36px}
+ .app-shell .stock-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .stock-sheet-panel{padding:10px}
+ .app-shell .stock-sheet-scroll{max-height:58vh}
+ .app-shell .movement-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .stock-report-tools button{flex:1 1 auto}
+ .app-shell #stockPager label{margin-left:0}
+}
+@media screen and (max-width:480px){
+ .app-shell .stock-area-detail .stock-filters,.app-shell #stockEditor .asset-fields,.app-shell .stock-legacy-assets .asset-fields,.app-shell .movement-form{grid-template-columns:1fr}
+ .app-shell .movement-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .stock-bulk-tools label{max-width:none;flex-basis:100%}
+ .app-shell .stock-bulk-tools button{flex:1 1 120px}
+ .app-shell .stock-sheet-table .sheet-code{width:96px;min-width:96px;max-width:96px}
+ .app-shell .stock-sheet-actions #sheetPending{flex:1 1 100%;margin:0}
+ .app-shell .stock-sheet-actions #sheetSave,.app-shell .stock-sheet-actions #sheetDiscard{min-height:36px;height:auto;padding:8px 10px}
+ .app-shell .stock-workspace,.app-shell .movement-workspace{gap:10px}
+}
