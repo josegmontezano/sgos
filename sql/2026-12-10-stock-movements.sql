@@ -42,7 +42,7 @@ declare p public.profiles%rowtype; r public.stock_items%rowtype; b uuid:=gen_ran
 begin
  select * into p from public.profiles where id=private.request_user_id() and active;
  if not found or p.role not in ('staff','admin') then raise exception 'Acesso não autorizado' using errcode='42501';end if;
- if coalesce(cardinality(p_ids),0) not between 1 and 100 or cardinality(p_ids)<>(select count(distinct x) from unnest(p_ids) x) or length(btrim(coalesce(p_reason,''))) not between 3 and 1000 or p_action not in ('reserve','send','regularize','maintenance','retire') then raise exception 'Seleção, ação ou justificativa inválida.';end if;
+ if coalesce(cardinality(p_ids),0) not between 1 and 100 or cardinality(p_ids)<>(select count(distinct x) from unnest(p_ids) x) or length(btrim(coalesce(p_reason,''))) not between 3 and 1000 or p_action is null or p_action not in ('reserve','send','regularize','maintenance','retire') then raise exception 'Seleção, ação ou justificativa inválida.';end if;
  if p_target is not null then select name into target_name from public.units where cnes=p_target;if not found then raise exception 'CNES inválido';end if;else target_name:='Estoque central';end if;
  if p_action not in ('reserve','send') and p_target is not null then raise exception 'Ação não permite destino.';end if;
  for r in select * from public.stock_items where id=any(p_ids) order by id for update loop
