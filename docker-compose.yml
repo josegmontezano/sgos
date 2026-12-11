@@ -1,0 +1,16 @@
+services:
+  sgos:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sgos-app
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    networks:
+      - sgos-network
+
+networks:
+  sgos-network:
+    name: sgos-network
+    driver: bridge
