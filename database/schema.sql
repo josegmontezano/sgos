@@ -1,4 +1,4 @@
--- Execute apenas em um projeto Supabase exclusivo do SGOS.
+-- Execute apenas em um projeto Supabase exclusivo do SIGST (script histórico; não executar no Neon).
 begin;
 create schema if not exists private;
 revoke all on schema private from public;
