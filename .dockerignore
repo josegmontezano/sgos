@@ -11,3 +11,6 @@ sigst-export.*/
 *.csv
 *.log
 *.pgpass
+
+*.tar
+*.tar.gz

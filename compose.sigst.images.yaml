@@ -1,0 +1,69 @@
+name: sigst
+services:
+  db:
+    image: ${SIGST_DB_IMAGE:-sigst-db-local:2.0.42}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sigst
+      POSTGRES_USER: sigst_bootstrap
+      POSTGRES_PASSWORD: ${SIGST_DB_BOOTSTRAP_PASSWORD:?Configure senha exclusiva}
+      SIGST_AUTH_DB_PASSWORD: ${SIGST_AUTH_DB_PASSWORD:?Configure senha exclusiva}
+      SIGST_REST_DB_PASSWORD: ${SIGST_REST_DB_PASSWORD:?Configure senha exclusiva}
+      SIGST_MAIL_DB_PASSWORD: ${SIGST_MAIL_DB_PASSWORD:?Configure senha exclusiva}
+    volumes:
+      - sigst_pgdata:/var/lib/postgresql
+    networks: [sigst_db]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U sigst_bootstrap -d sigst"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  rest:
+    image: postgrest/postgrest:v14.18
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGRST_DB_URI: postgresql://authenticator:${SIGST_REST_DB_PASSWORD}@db:5432/sigst
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anonymous
+      PGRST_JWT_SECRET: ${SIGST_JWT_SECRET:?Configure segredo exclusivo}
+      PGRST_DB_POOL: "8"
+      PGRST_DB_MAX_ROWS: "10000"
+      PGRST_OPENAPI_MODE: disabled
+    networks: [sigst_db]
+  app:
+    image: ${SIGST_APP_IMAGE:-sigst-app-local:2.0.42}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      rest:
+        condition: service_started
+    environment:
+      SIGST_PUBLIC_ORIGIN: ${SIGST_PUBLIC_ORIGIN:?Configure URL exclusiva HTTPS}
+      SIGST_AUTH_DATABASE_URL: postgresql://sigst_auth_service:${SIGST_AUTH_DB_PASSWORD}@db:5432/sigst
+      CTIS_MAIL_DATABASE_URL: postgresql://ctis_mail_worker:${SIGST_MAIL_DB_PASSWORD}@db:5432/sigst
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Configure segredo exclusivo}
+      SIGST_JWT_SECRET: ${SIGST_JWT_SECRET:?Configure segredo exclusivo}
+      GOOGLE_SMTP_USER: ${GOOGLE_SMTP_USER:-}
+      GOOGLE_APP_PASSWORD: ${GOOGLE_APP_PASSWORD:-}
+      SIGST_MAIL_WORKER_ENABLED: ${SIGST_MAIL_WORKER_ENABLED:-false}
+    ports:
+      - "127.0.0.1:${SIGST_LOCAL_PORT:-18080}:8080"
+    networks: [sigst_db,sigst_edge]
+    stop_grace_period: 30s
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:8080/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  sigst_db:
+    internal: true
+  sigst_edge: {}
+volumes:
+  sigst_pgdata: {}

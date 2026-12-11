@@ -6,7 +6,7 @@ export_dir=$(cd "$1" && pwd)
 cd "$(dirname "$0")/.."
 [ -f .env.sigst ] || { echo 'Configure .env.sigst.' >&2; exit 1; }
 [ "${SIGST_RESTORE_CONFIRMED:-}" = YES ] || { echo 'Confirme que o volume SIGST é novo e exclusivo.' >&2; exit 1; }
-dc(){ docker compose --env-file .env.sigst -f compose.sigst.yaml -p sigst "$@"; }
+dc(){ docker compose --env-file .env.sigst -f "${SIGST_COMPOSE_FILE:-compose.sigst.yaml}" -p sigst "$@"; }
 db(){ dc exec -T db psql -X -U sigst_bootstrap -d sigst "$@"; }
 (cd "$export_dir" && sha256sum -c SHA256SUMS)
 # No DROP, CLEAN, truncate or cross-project operation.
