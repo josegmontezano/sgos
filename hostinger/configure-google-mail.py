@@ -14,7 +14,8 @@ old=path.read_text(encoding="utf-8")
 for key in ("SIGST_DB_BOOTSTRAP_PASSWORD", "SIGST_PUBLIC_ORIGIN", "SIGST_JWT_SECRET"):
     if not re.search(r"^"+key+r"=.+$",old,re.M):
         raise SystemExit("Configuração não corresponde ao SIGST.")
-user=input("Conta Google exclusiva do SIGST: ").strip()
+user="gestaosigst@gmail.com"
+print("Conta de envio SIGST: "+user)
 if not re.fullmatch(r"[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+",user) or not re.fullmatch(r"[A-Za-z0-9_.+@-]+",user):
     raise SystemExit("E-mail inválido.")
 warnings.simplefilter("error",getpass.GetPassWarning)

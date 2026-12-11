@@ -1,7 +1,7 @@
 name: sigst
 services:
   db:
-    image: ${SIGST_DB_IMAGE:-sigst-db-local:2.0.42}
+    image: sigst-db-local:2.0.42
     restart: unless-stopped
     environment:
       POSTGRES_DB: sigst
@@ -34,7 +34,7 @@ services:
       PGRST_OPENAPI_MODE: disabled
     networks: [sigst_db]
   app:
-    image: ${SIGST_APP_IMAGE:-sigst-app-local:2.0.42}
+    image: sigst-app-local:2.0.42
     restart: unless-stopped
     depends_on:
       db:
@@ -47,7 +47,7 @@ services:
       CTIS_MAIL_DATABASE_URL: postgresql://ctis_mail_worker:${SIGST_MAIL_DB_PASSWORD}@db:5432/sigst
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Configure segredo exclusivo}
       SIGST_JWT_SECRET: ${SIGST_JWT_SECRET:?Configure segredo exclusivo}
-      GOOGLE_SMTP_USER: ${GOOGLE_SMTP_USER:-}
+      GOOGLE_SMTP_USER: ${GOOGLE_SMTP_USER:-gestaosigst@gmail.com}
       GOOGLE_APP_PASSWORD: ${GOOGLE_APP_PASSWORD:-}
       SIGST_MAIL_WORKER_ENABLED: ${SIGST_MAIL_WORKER_ENABLED:-false}
     ports:
