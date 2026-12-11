@@ -1,0 +1,65 @@
+name: Build SIGST VPS images
+on:
+  push:
+    branches: [hostinger-postgresql-integral]
+    paths:
+      - '.github/workflows/sigst-vps-images.yml'
+      - 'Dockerfile*'
+      - 'package*.json'
+      - 'public/**'
+      - 'api/**'
+      - 'branding/**'
+      - 'hostinger/init-sigst.sh'
+      - 'server-hostinger.mjs'
+      - 'build.mjs'
+      - 'generate-icons.mjs'
+      - 'compose.sigst.images.yaml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sigst-vps-images
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build both local images
+        run: bash hostinger/build-images.sh
+      - name: Pull API image for offline deployment
+        run: docker pull postgrest/postgrest:v14.18
+      - name: Test empty database initialization and Node server
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          sh hostinger/create-env.sh
+          sed -i 's|^SIGST_PUBLIC_ORIGIN=.*|SIGST_PUBLIC_ORIGIN=https://sigst.example.com|' .env.sigst
+          dc(){ docker compose --env-file .env.sigst -f compose.sigst.images.yaml -p sigst "$@"; }
+          trap 'dc down -v --remove-orphans >/dev/null 2>&1 || true; rm -f .env.sigst' EXIT
+          dc config --quiet
+          dc up -d --no-build --wait db
+          test "$(dc exec -T db psql -XAtq -U sigst_bootstrap -d sigst -v ON_ERROR_STOP=1 -c "select current_database()='sigst' and to_regclass('neon_auth.migration_state') is not null and exists(select 1 from neon_auth.migration_state where not ready) and not has_schema_privilege('authenticated','neon_auth','USAGE')")" = t
+          dc up -d --no-build --wait rest app
+          curl -fsS http://127.0.0.1:18080/healthz
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/readyz)" = 503
+          test "$(curl -s -H 'Host: sigst.example.com' -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/)" = 200
+          test "$(curl -s -H 'Host: other.example.com' -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/)" = 403
+      - name: Package ready images without volumes or secrets
+        run: |
+          mkdir -p release
+          docker save sigst-app-local:2.0.42 sigst-db-local:2.0.42 postgrest/postgrest:v14.18 | gzip -1 > release/sigst-vps-images-amd64.tar.gz
+          cp compose.sigst.images.yaml release/
+          git rev-parse HEAD > release/COMMIT
+          (cd release && sha256sum sigst-vps-images-amd64.tar.gz compose.sigst.images.yaml COMMIT > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sigst-vps-images-amd64
+          path: release/
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0
