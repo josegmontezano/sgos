@@ -23,13 +23,13 @@ export function navigationModel(p){
  const services=module('services',admin?'Gestão de serviços':'Catálogo de serviços',admin?[tab('services','Catálogo'),tab('settings','Configuração do catálogo'),tab('sla','Prazos de atendimento (SLA)')]:[]);
  if(admin)return [
  group('Gestão municipal',[overview,orders,reports]),
- group('Comunicação e patrimônio',[communication,module('chat','Chat interno'),module('inventory','Inventários de TI e Dados',[tab('inventory','Planilha de estoque'),tab('stock-movements','Movimentações e termos')])]),
+ group('Comunicação e patrimônio',[communication,module('chat','Chat interno'),module('inventory','Inventário de TI e Dados',[],['stock-movements'])]),
  group('Administração',[module('team','Controle de acessos'),services,module('audit','Auditoria')]),
  group('Apoio',[module('knowledge','Manuais')])
  ];
  if(staff)return [
  group(ti?'Operação de TI':'Operação de Dados',[overview,orders,communication,module('chat','Chat interno')]),
- group('Gestão do setor',[module('inventory',ti?'Inventário de TI':'Inventário de Dados',[tab('inventory','Planilha de estoque'),tab('stock-movements','Movimentações e termos')]),reports,module('team','Minha equipe')]),
+ group('Gestão do setor',[module('inventory',ti?'Inventário de TI':'Inventário de Dados',[],['stock-movements']),reports,module('team','Minha equipe')]),
  group('Apoio',[services,module('knowledge','Manuais'),module('mydata','Meus dados')])
  ];
  return [
@@ -39,3 +39,5 @@ export function navigationModel(p){
 }
 export function navigationModule(p,route){return navigationModel(p).flatMap(g=>g.items).find(m=>m.id===route||m.tabs.some(t=>t.id===route)||m.aliases.includes(route))}
 export function navigationAllowed(p,route){return !!navigationModule(p,route)}
+
+export function inventoryTabs(active){return '<div class="inventory-mode-tabs no-print" role="group" aria-label="Área de inventário"><button type="button" data-page="inventory" class="'+(active==='inventory'?'is-current':'secondary')+'" '+(active==='inventory'?'aria-current="page"':'')+'>Equipamentos</button><button type="button" data-page="stock-movements" class="'+(active==='stock-movements'?'is-current':'secondary')+'" '+(active==='stock-movements'?'aria-current="page"':'')+'>Movimentações e termos</button></div>'}

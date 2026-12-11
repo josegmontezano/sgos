@@ -1128,3 +1128,19 @@ main{margin-left:var(--sidebar);padding:28px clamp(20px,3vw,44px);max-width:1800
  .app-shell .signatures{break-inside:avoid}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* SIGST: área de inventário unificada e identificação compacta */
+.app-shell .inventory-mode-tabs{display:flex;align-items:center;gap:8px;padding:7px;background:#fff;border:1px solid #dce5ef;border-radius:10px;flex-wrap:wrap;}
+.app-shell .inventory-mode-tabs button{min-height:36px;padding:8px 16px;border-radius:6px;font-weight:650;}
+.app-shell .inventory-mode-tabs button.is-current{background:var(--sigst-blue,#08266b);color:white;border-color:var(--sigst-blue,#08266b);}
+.app-shell .stock-item-identity{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 12px;margin:0 0 14px;border:1px solid #dce5ef;background:#f5f8fc;border-radius:8px;font-size:12px;line-height:1.5;}
+.app-shell .stock-item-identity b{color:var(--sigst-blue,#08266b);}
+.app-shell #stockEditor .stock-essential-fields{gap:10px 14px;}
+.app-shell .stock-editor-more{border:1px solid #dce5ef;border-radius:8px;padding:10px 12px;margin:0;min-width:0;}
+.app-shell .stock-editor-more>summary,.app-shell .movement-create-details>summary{font-weight:700;font-size:13px;cursor:pointer;color:var(--sigst-blue,#08266b);}
+.app-shell .stock-editor-more[open]>summary,.app-shell .movement-create-details[open]>summary{margin-bottom:12px;}
+.app-shell .stock-history-details{margin-top:14px;}
+.app-shell .stock-editor-hint{margin:0;font-size:11px;}
+.app-shell .movement-create-details .movement-filters{margin-top:12px;}
+@media(max-width:600px){.app-shell .inventory-mode-tabs button{flex:1;padding:8px 10px;}.app-shell .stock-item-identity{gap:6px 12px;}.app-shell #stockEditor .stock-essential-fields{grid-template-columns:1fr;}}
+@media print{.app-shell .inventory-mode-tabs{display:none!important;}}
