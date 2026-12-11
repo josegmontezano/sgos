@@ -50,12 +50,13 @@ services:
       CTIS_MAIL_DATABASE_URL: postgresql://ctis_mail_worker:${SIGST_MAIL_DB_PASSWORD}@db:5432/sigst
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Configure segredo exclusivo}
       SIGST_JWT_SECRET: ${SIGST_JWT_SECRET:?Configure segredo exclusivo}
-      CRON_SECRET: ${CRON_SECRET:?Configure segredo exclusivo}
-      RESEND_API_KEY: ${RESEND_API_KEY:-}
-      CTIS_EMAIL_FROM: ${CTIS_EMAIL_FROM:-}
+      GOOGLE_SMTP_USER: ${GOOGLE_SMTP_USER:-}
+      GOOGLE_APP_PASSWORD: ${GOOGLE_APP_PASSWORD:-}
+      SIGST_MAIL_WORKER_ENABLED: ${SIGST_MAIL_WORKER_ENABLED:-false}
     ports:
       - "127.0.0.1:${SIGST_LOCAL_PORT:-18080}:8080"
     networks: [sigst_db,sigst_edge]
+    stop_grace_period: 30s
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
     healthcheck:

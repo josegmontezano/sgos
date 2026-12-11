@@ -3,8 +3,8 @@ import {createReadStream} from 'node:fs';
 import {stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import auth,{ready,identity,tokenMatches} from './api/local-auth.js';
-import completion from './api/send-completion.js';
-const dir=resolve('dist'), origin=new URL(process.env.SIGST_PUBLIC_ORIGIN||'https://sigst.vercel.app');
+import completion,{startMailWorker} from './api/send-completion.js';
+const dir=resolve('dist'), origin=new URL(process.env.SIGST_PUBLIC_ORIGIN);
 if(origin.protocol!=='https:'||origin.origin!==process.env.SIGST_PUBLIC_ORIGIN)throw Error('Configure SIGST_PUBLIC_ORIGIN como URL HTTPS sem barra final.');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.avif':'image/avif','.png':'image/png','.ico':'image/x-icon','.webmanifest':'application/manifest+json','.jpg':'image/jpeg','.jpeg':'image/jpeg','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
 function respond(res,n,body){res.statusCode=n;res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(body))}
@@ -48,4 +48,7 @@ const server=createServer(async(req,res)=>{
  if(req.method==='HEAD')return res.end();const stream=createReadStream(path);stream.on('error',()=>res.destroy());stream.pipe(res);
  }catch{if(!res.headersSent)respond(res,500,{message:'Falha interna do SIGST.'});else res.destroy()}
 });
-server.requestTimeout=70000;server.headersTimeout=10000;server.listen(Number(process.env.PORT||8080),'0.0.0.0');
+server.requestTimeout=70000;server.headersTimeout=10000;
+const stopWorker=startMailWorker();
+server.listen(Number(process.env.PORT||8080),'0.0.0.0',()=>console.info('SIGST: servidor Node.js ativo.'));
+for(const sig of ['SIGTERM','SIGINT'])process.once(sig,()=>{stopWorker();server.close(()=>process.exit(0));setTimeout(()=>process.exit(0),25000).unref()});

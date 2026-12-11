@@ -4,14 +4,13 @@ import {fromNodeHeaders} from 'better-auth/node';
 import pg from 'pg';
 import postgres from 'postgres';
 import {createHmac,timingSafeEqual} from 'node:crypto';
+import {sendGoogleMail} from './google-mail.js';
 const origin=process.env.SIGST_PUBLIC_ORIGIN;
 const secret=process.env.SIGST_JWT_SECRET;
 if(!origin||new URL(origin).origin!==origin||!origin.startsWith('https://')||!secret||secret.length<48||!process.env.BETTER_AUTH_SECRET||process.env.BETTER_AUTH_SECRET.length<48||!process.env.SIGST_AUTH_DATABASE_URL)throw Error('Configuração de autenticação local incompleta.');
 const pool=new pg.Pool({connectionString:process.env.SIGST_AUTH_DATABASE_URL,max:5,options:'-c search_path=neon_auth',connectionTimeoutMillis:5000});
 export async function sendCode({email,otp,type}){
- if(!process.env.RESEND_API_KEY||!process.env.CTIS_EMAIL_FROM)throw Error('Serviço de e-mail não configurado.');
- const res=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.CTIS_EMAIL_FROM,to:[email],subject:'SIGST | Código de segurança',text:'Seu código de segurança do SIGST: '+otp+'. Válido por 5 minutos. Não compartilhe o código. Se não solicitou, ignore a mensagem.'}),signal:AbortSignal.timeout(10000)});
- if(!res.ok)throw Error('Falha ao enviar código de segurança.');
+ await sendGoogleMail({to:email,subject:'SIGST | Código de segurança',text:'Seu código de segurança do SIGST: '+otp+'. Válido por 5 minutos. Não compartilhe o código. Se não solicitou, ignore a mensagem.'});
 }
 const auth=betterAuth({baseURL:origin,basePath:'/api/auth',secret:process.env.BETTER_AUTH_SECRET,database:pool,trustedOrigins:[origin],
  emailAndPassword:{enabled:true,minPasswordLength:6,maxPasswordLength:128,revokeSessionsOnPasswordReset:true},

@@ -1,19 +1,21 @@
 {
   "name": "sgos",
-  "version": "2.0.41",
+  "version": "2.0.42",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
     "start": "node server-hostinger.mjs",
-    "check:hostinger": "node --check server-hostinger.mjs && node --check api/local-auth.js && node --check api/send-completion.js"
+    "check:hostinger": "node --check server-hostinger.mjs && node --check api/local-auth.js && node --check api/send-completion.js && node --check api/google-mail.js",
+    "check:smtp": "node --input-type=module -e \"import {verifyGoogleMail} from './api/google-mail.js'; try { await verifyGoogleMail(); console.log('SMTP autenticado'); } catch { console.error('Falha no SMTP; confira a conta, senha de app e rede.'); process.exitCode=1; }\""
   },
   "dependencies": {
     "postgres": "3.4.7",
     "qrcode": "1.5.4",
     "jspdf": "4.2.1",
     "better-auth": "1.7.27",
-    "pg": "8.16.3"
+    "pg": "8.16.3",
+    "nodemailer": "10.6.6"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
