@@ -37,7 +37,17 @@ assert u.scheme=="https" and u.hostname and not u.port and not u.username and no
 assert re.fullmatch(r"[a-z0-9][a-z0-9.-]*\.[a-z]{2,}",u.hostname) and u.netloc==u.hostname
 assert u.hostname not in ("lombardi.saude","www.lombardi.saude") and not u.hostname.endswith(".invalid")
 PY
-sh hostinger/build-images.sh
+if [ "${1:-}" = "--prebuilt" ]; then
+ [ "$(uname -m)" = x86_64 ] || { echo 'Pacote disponível exige x86_64.' >&2; exit 1; }
+ for image in sigst-app-local:2.0.42 sigst-db-local:2.0.42 postgrest/postgrest:v14.18; do
+   docker image inspect "$image" >/dev/null || { echo "Imagem não importada: $image" >&2; exit 1; }
+ done
+ echo 'Imagens prontas verificadas; nenhuma compilação será executada.'
+elif [ "$#" -eq 0 ]; then
+ sh hostinger/build-images.sh
+else
+ echo 'Uso: bash hostinger/install-vps.sh [--prebuilt]' >&2; exit 1
+fi
 sh hostinger/create-env.sh
 sed -i "s|^SIGST_PUBLIC_ORIGIN=.*$|SIGST_PUBLIC_ORIGIN=$origin|" .env.sigst
 chmod 600 .env.sigst
@@ -49,7 +59,7 @@ dc config --quiet
 echo 'Imagens construídas e configuração exclusiva criada. Nenhum contêiner existente foi alterado.'
 read -r -p 'Criar SOMENTE o banco novo e vazio SIGST? Digite CRIAR-SIGST: ' approval
 [ "$approval" = CRIAR-SIGST ] || { echo 'Banco não iniciado. Configuração preservada.'; exit 0; }
-dc up -d --no-build --wait db
+dc up -d --no-build --pull never --wait db
 dc ps
 dc exec -T db psql -X -U sigst_bootstrap -d sigst -At -v ON_ERROR_STOP=1 -c "select current_database(),to_regclass('neon_auth.migration_state') is not null,not exists(select 1 from pg_tables where schemaname='public');"
 echo 'Banco inicializado. Ainda NÃO há dados operacionais. Exporte a origem SIGST e restaure conforme HOSTINGER-SIGST.md. Não altere DNS nem inicie produção.'
